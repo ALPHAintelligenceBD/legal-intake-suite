@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0030`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:143`
+- Source Excerpt: "Our client, who was working at the time, slipped and fell from a ladder, landing on their head. We arranged..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: slip_and_fall
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-43671
+  - police_report_number: PR-43671
+- Outcome Snapshot: $135,000 reported_result

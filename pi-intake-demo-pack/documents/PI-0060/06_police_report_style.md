@@ -1,0 +1,18 @@
+# police_report_style
+- Scenario ID: `PI-0060`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:271`
+- Source Excerpt: "In a recent Workers’ Compensation case, we represented a forklift driver who suffered multiple injuries, including fractures to ribs, femur, and neck/back injuries. The insurance carrier admitted liability, and our efforts led to a $240,000.00 payment for m..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-63417
+  - police_report_number: PR-63417
+- Outcome Snapshot: $240,000.00 reported_result

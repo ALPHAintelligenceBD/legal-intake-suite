@@ -1,0 +1,18 @@
+# wage_loss_note_style
+- Scenario ID: `PI-0097`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:118`
+- Source Excerpt: "A 17-year-old high school student died during conditioning for the Alonso High School baseball team. A lawsuit, filed by his parents, alleged that the Hillsborough County School Board failed to use reasonable care when they allowed him to participate in con..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: no_treatment_yet
+  - liability_indicator: unknown
+  - claim_number: CLM-53633
+  - police_report_number: PR-53633
+- Outcome Snapshot: $2,000,000 reported_result

@@ -1,0 +1,18 @@
+# insurance_claim_notice_style
+- Scenario ID: `PI-0073`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:356`
+- Source Excerpt: "65-year-old male who was working as a mechanic and while attempting to dismount a truck tire the client injured his..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: no_treatment_yet
+  - liability_indicator: unknown
+  - claim_number: CLM-41629
+  - police_report_number: PR-41629
+- Outcome Snapshot: $110,000 reported_result

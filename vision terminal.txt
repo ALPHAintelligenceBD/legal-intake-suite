@@ -1,0 +1,1194 @@
+be discussing how to deal with tabular data working along with the checker Okay, the planning is going to be implemented here end to end plan for specifically for how do I use The checker with tabular data
+  for this you need to understand the flow of the checker first. So I will be referencing the document and reference checker I will be referencing the document and additionally the database my database uses
+  vision so here's one example solution in my mind first I make the LLM output a little bit of the text the document URL and source will already be present in metadata right so within that table or maybe I
+  could capture the tabular data so two options one is like already mention within that chunk like the exact source and the position of the table within the website or parse some text from either the table or
+  the related text around the table and then proceed with matching them with a regex check
+
+
+• I’ll inspect both referenced files first (V1_CONTEXT_HANDOFF.md and checker.py) to map the current checker flow, then I’ll give you a concrete end-to-end plan focused only on tabular data verification.
+
+• Ran Get-Item "C:\Users\User\Desktop\V1_CONTEXT_HANDOFF.md" | Select-Object FullName,Length,LastWriteTime
+  └
+    FullName                                    Length LastWriteTime
+    … +2 lines
+
+• Ran Get-Item "D:\rag-freeze\rag-backend-v1\checker.py" | Select-Object FullName,Length,LastWriteTime
+  └
+    FullName                                Length LastWriteTime
+    … +2 lines
+
+
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• Running Get-Content "C:\Users\User\Desktop\V1_CONTEXT_HANDOFF.md"
+
+• Ran rg -n "^(class|def) " "D:\rag-freeze\rag-backend-v1\checker.py"
+  └ 78:class ChunkContext(BaseModel):
+    88:class VerifyRequest(BaseModel):
+    … +14 lines
+    451:def create_highlighted_html(
+    513:def process_document_for_highlighting(
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  plug in with minimal churn.
+
+• Running Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | Select-Object -First 240
+
+• Running Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | Select-Object -Skip 500 -First 260
+
+• Ran Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | Select-Object -Skip 240 -First 260
+  └         found_any = False
+            for ctx in contexts:
+    … +256 lines
+
+        # Add remaining text after last highlight
+
+• Ran Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | Select-Object -Skip 760 -First 120
+    … +116 lines
+        print(f"  Output: {html_output[:100]}...")
+        assert '<mark class="verification-highlight">HIGHLIGHT THIS</mark>' in html_output
+
+• Ran rg -n "table|verification_text|source_url|source_doc_id|metadata|chunk_text|find_text_in_document|no-match|No matches" "D:\rag-freeze\rag-backend-v1\checker.py"
+  └ 84:    metadata: Dict[str, Any] = Field(default_factory=dict, description="Chunk metadata including celex_id, title, etc.")
+    102:    chunk_text: str = Field(..., description="The actual text content to find and highlight")
+    … +25 lines
+    909:        ChunkToHighlight(celex_id="32016R0679", chunk_text="Article 6...", title="GDPR"),
+    910:        ChunkToHighlight(celex_id="32022R2065", chunk_text="Article 14...", title="DSA"),
+
+• I confirmed checker.py is still pure text-match logic (no table-aware path yet). I’m checking the built-in tests and data assumptions at the bottom to make sure the plan doesn’t break current contracts.
+
+• Ran Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | Select-Object -Skip 820 -First 180
+  └ if __name__ == "__main__":
+        """
+    … +103 lines
+        print("  from checker import router as checker_router")
+        print("  app.include_router(checker_router)")
+
+• I spotted one mismatch in local tests (tuple return vs old assertion), but I’ll keep focus on your tabular-data path. I’m now scanning this repo for existing table/vision metadata fields so the checker plan
+  can be wired to real keys, not hypothetical ones.
+
+• Running rg -n "has_table|table_html|verification_text|vision|source_url|source_doc_id|chunk_type|table" "D:\rag-freeze\rag-backend-v1"
+
+• Ran Get-ChildItem -Path "D:\rag-freeze\rag-backend-v1" | Select-Object Mode,LastWriteTime,Length,Name
+  └
+    Mode   LastWriteTime         Length  Name
+    … +75 lines
+
+• Ran rg -n "has_table|table_html|verification_text|vision|source_url|source_doc_id|chunk_type|table" "D:\rag-freeze\rag-backend-v1"
+  └ D:\rag-freeze\rag-backend-v1\accounting_models.py:348:    target_table: str
+    D:\rag-freeze\rag-backend-v1\accounting_models.py:566:    table_counts: Dict[str, int]
+    … +5418 lines
+    english\\e1757d3d-4d6e-11f0-a9d0-01aa75ed71a1\\xhtml\\L_202501205EN.html", "D:\\rag-v3\\RAG V3\\data\\eurlex sector 3 english\\0ec2ecda-4291-4f37-966b-1b4b295a94e5\\html\\32004R0793en.html", "D:\\rag-v3\
+    \RAG V3\\data\\eurlex sector 3 english\\6f91cf1f-d480-4479-9013-60509f2f41cd\\html\\31990D0117en.html", "D:\\rag-v3\\RAG V3\\data\
+    D:\rag-freeze\rag-backend-v1\colqwen_service.py:266:    # Build vision message content
+    … +46 lines
+    D:\rag-freeze\rag-backend-v1\prev versions\20 jan 2026\checker.py:583:        source_url=fetched_doc.url,
+    D:\rag-freeze\rag-backend-v1\prev versions\20 jan 2026\checker.py:797:    The DSA [SOURCE:32022R2065] also has relevant provisions.
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• The repo at D:\rag-freeze\rag-backend-v1 doesn’t contain your NY ingestion schema/table metadata fields, so I’m quickly checking the D:\scrapers\NY open legislation\ingestion\... files cited in your handoff
+  to anchor the tabular plan to the right pipeline.
+
+  └
+    FullName                                                  Length LastWriteTime
+    … +2 lines
+
+
+
+• Running rg -n "source_doc_id|source_url|official_source_url|source_url_kind|verification_text|has_table|table_html|appellate_department|authority|metadata|checker|highlight|regex|table|vision" "D:
+  │ \scrapers\NY open legislation\ingestion\schema.py" "D:\scrapers\NY open legislation\ingestion\checker.py" "D:\scrapers\NY open legislation\ingestion\split_corpus.py"
+
+• Running Get-Content "D:\scrapers\NY open legislation\ingestion\schema.py" | Select-Object -Skip 260 -First 180
+
+    checker.py - Source Verification Module for Legal RAG
+    … +256 lines
+        if not highlights:
+            return f"<div class='verification-content'>{html.escape(context_text)}</div>"
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\checker.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 260 -First 240
+  └  261:
+     262:     sorted_hl = sorted(highlights, key=lambda x: x[0])
+    … +236 lines
+     499:     assert len(chunks) == 2, f"Expected 2 matched chunks, got {len(chunks)}"
+• Ran rg -n --glob "*.py" "has_table|table_html|table_text|verification_text|page_image|source_doc_id|source_url|official_source_url|source_url_kind|appellate_department" "D:\scrapers\NY open
+  │ legislation\ingestion"
+  └ D:\scrapers\NY open legislation\ingestion\split_corpus.py:5:  - corpus_text.json   (~476K chunks where has_table=False)
+    D:\scrapers\NY open legislation\ingestion\split_corpus.py:6:  - corpus_vision.json (~30K chunks where has_table=True)
+    … +356 lines
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• I confirmed your ingestion pipeline already flags has_table, and some cleaners store raw table HTML. I’m now reading those cleaner code paths to define exactly what metadata the checker can consume without
+  redesigning the whole stack.
+
+• Running $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\cleaners\clean_usc.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 260 -First 90
+• Running $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\cleaners\clean_ecfr.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 360 -First 110
+
+• Running $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\cleaners\clean_aml.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 360 -First 120
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\caselaw\clean_caselaw.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 330 -First 150
+     332:                 except (ValueError, TypeError):
+    … +146 lines
+     479:             print(f"    Skipped {skipped_bad_opinion_id:,} opinions with invalid opinion id")
+     480:         if skipped_duplicate_chunk_id:
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\caselaw\clean_caselaw.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 110 -First 90
+  └  111:     text = soup.get_text()
+     112:
+    … +86 lines
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\query.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -First 260
+  └    1: """
+       2: Query Pipeline - Dual-collection search + tiered context + generation
+    … +256 lines
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\query.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 260 -First 180
+  └  261:         parts.append(_format_chunk_metadata(result))
+     262:         parts.append(f"  Heading: {result['heading']}")
+    … +141 lines
+
+• Running $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\ingest.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 250 -First 220
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\ingest.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 410 -First 120
+  └  411:                     qdrant_client.upsert(collection_name=collection_name, points=batch)
+     529:         ingest_vision(args.vision_corpus, args.embedding_url, client,
+     530:                       args.page_images_dir, sources_filter, args.skip_rendering)
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\schema.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 240 -First 150
+  └  241:
+     242: def make_dataobject_id(parent_chunk_id: str, dataobj_stem: str) -> str:
+    … +138 lines
+     381:
+     382:     return errors
+
+• Ran $i=0; Get-Content "D:\scrapers\NY open legislation\ingestion\gate_check.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 90 -First 90
+  └   91:             else:
+      92:                 doc_to_url[doc_id] = url
+    … +86 lines
+     179:     """Validate temporal.confidence and date formats."""
+     180:     invalid_confidence = []
+
+─ Worked for 1m 21s ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• I have enough context now. I’ll do one final pass on the exact D:\rag-freeze\rag-backend-v1\checker.py line flow so the plan maps directly to the file you referenced, then I’ll give you the end-to-end
+  implementation sequence for tabular verification.
+
+• Ran $i=0; Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 220 -First 420
+  └  221:     """
+     222:     Match parsed citations to their corresponding chunks in the contexts array.
+    … +416 lines
+     639:     # Step 1: Parse citations from response
+     640:     citations = parse_citations(request.response_text)
+
+• Ran $i=0; Get-Content "D:\rag-freeze\rag-backend-v1\checker.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 640 -First 170
+  └  641:     logger.info(f"Found {len(citations)} unique citations")
+     642:
+    … +166 lines
+     809:             "/checker/verify": "Parse response and get URLs to fetch",
+     810:             "/checker/highlight": "Generate highlighted HTML from fetched documents",
+
+• Ran rg -n "checker|/checker|chunks_to_highlight|contexts|has_table|vision|source_url|source_doc_id|celex_id|table" "D:\rag-freeze\rag-backend-v1\SLSMAIN.py"
+  └ 36:from sls_multiquery_checker import QueryChecker, OllamaAdapter, LLMClientError, BaseLLMAdapter
+    42:from sls_shortcontext_checker import QueryRefiner
+    … +24 lines
+    933:    context_str = "\n".join([c["text"] for c in contexts[:5]])
+    1103:    Best for documents with tables, charts, diagrams, or complex layouts.
+
+• Ran $i=0; Get-Content "D:\rag-freeze\rag-backend-v1\SLSMAIN.py" | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Select-Object -Skip 820 -First 140
+  └  821:     if celex_match:
+     822:         target_celex = celex_match.group(1)
+    … +136 lines
+     959:         return JSONResponse({"status": "success", "profile": profile.to_dict()})
+     960:     except Exception as e:
+
+─ Worked for 1m 23s ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• Use a hybrid strategy: table location hints + normalized table text signatures.
+  Using only LLM-emitted text is too brittle for verification.
+
+  Current checker flow in D:\rag-freeze\rag-backend-v1\checker.py is:
+
+  1. Parse citations from answer text at D:\rag-freeze\rag-backend-v1\checker.py:614.
+  2. Match citations to retrieved chunks (currently chunk_text=ctx.text) at D:\rag-freeze\rag-backend-v1\checker.py:221.
+  3. Fetch source docs by citation ID at D:\rag-freeze\rag-backend-v1\checker.py:662.
+  4. Strip fetched HTML to plain text at D:\rag-freeze\rag-backend-v1\checker.py:322.
+  5. Do exact/partial text match at D:\rag-freeze\rag-backend-v1\checker.py:350.
+  6. Return no-match warning if table text cannot be found at D:\rag-freeze\rag-backend-v1\checker.py:553.
+
+  Why table chunks fail today:
+
+  1. In your ingestion, some chunks embed raw table HTML into text (D:\scrapers\NY open legislation\ingestion\cleaners\clean_usc.py:287, D:\scrapers\NY open legislation\ingestion\cleaners\clean_ecfr.py:385),
+     but checker matches against plain extracted text.
+  2. Caselaw table HTML is top-level (D:\scrapers\NY open legislation\ingestion\caselaw\clean_caselaw.py:447) and not guaranteed in metadata payload used by checker.
+
+  End-to-end plan for tabular checker:
+
+  1. Add metadata contract fields in D:\scrapers\NY open legislation\ingestion\schema.py:254: verification_text (normalized table text), table_signatures (2-5 stable row/header tokens), table_locator (optional
+     index/caption/xpath hint), verification_mode (text|table|vision).
+  2. Populate those fields in cleaners where has_table=True (clean_usc.py, clean_ecfr.py, clean_aml.py, caselaw\clean_caselaw.py) from table HTML/OCR, not from LLM output.
+  3. Keep citation format unchanged ([SOURCE:...]), and keep source_doc_id/source_url as primary fetch keys (D:\scrapers\NY open legislation\ingestion\schema.py:296).
+  4. In checker match stage, prefer metadata.verification_text for table chunks instead of raw ctx.text (D:\scrapers\NY open legislation\ingestion\checker.py:136 equivalent logic in your backend checker at D:
+     \rag-freeze\rag-backend-v1\checker.py:221).
+  5. In highlight stage, run matching cascade: exact text match -> table signature regex match -> locator-assisted table match -> no-match fallback (D:\rag-freeze\rag-backend-v1\checker.py:513).
+  6. Build regex only from sanitized metadata tokens (re.escape + bounded gaps), not from arbitrary LLM text.
+  7. Return match_method in response (exact, table_signature, table_locator, none) so you can audit table reliability.
+  8. Add a gate: for sampled has_table=True citations, track match rate and no-match rate (this aligns with your Stage 3 acceptance criteria from C:\Users\User\Desktop\V1_CONTEXT_HANDOFF.md).
+
+  Decision on your two options:
+
+  1. Exact table position is good when stable HTML exists, but brittle alone.
+  2. Regex from nearby table text is good fallback, but noisy alone.
+  3. Hybrid gives highest robustness and keeps checker deterministic.
+
+
+
+
+› So if I can you elaborate a bit more on the abilities check? And are you suggesting a fallback option as well? Just be a bit more detailed in
+  your explanation. Give me two explanations. One for like for one thing like I'm eighteen years old and another one like I'm an actual data
+  engineer, like a senior data engineer at some fucking company.
+
+
+• Yes, I’m explicitly suggesting a fallback ladder.
+
+  What “abilities check” means
+  It’s a pre-check the checker runs per citation/chunk to decide what it is capable of verifying before matching.
+
+  1. Can we fetch the source doc? (source_url exists)
+  2. Do we have strong verification payload? (verification_text / table signatures present)
+  3. Is this a table chunk? (has_table=True or verification_mode=table)
+  4. Which matcher should run first? (exact vs table-signature vs locator)
+  5. What confidence should we return? (high/medium/low/none)
+
+  You’d wire this before matching in checker.py around match_citations_to_chunks and process_document_for_highlighting (D:\rag-freeze\rag-
+  backend-v1\checker.py:221, D:\rag-freeze\rag-backend-v1\checker.py:513).
+
+  Fallback (yes)
+
+  1. Exact normalized match on verification_text or chunk text.
+  2. Ordered table-signature regex match (header/value fingerprints).
+  3. Locator-assisted search (target table index/anchor/caption area).
+  4. If all fail: return no-highlight block with warning + source link (current behavior, but now with explicit match_method=none).
+
+  ———
+
+  ### Explanation for an 18-year-old
+
+
+  1. First it asks: “Can I open the source link?”
+  2. Then: “Do I have enough clues about the table?”
+  3. It tries the easiest check first: exact text match.
+  4. If that fails, it uses fingerprints from the table (like key row labels and numbers).
+  5. If that fails too, it looks near where the table should be.
+  6. If still nothing, it says: “I found the document, but I couldn’t prove this exact table quote.”
+
+  So yes, fallback is the safety net so you don’t lose verification just because table formatting changed.
+
+  ———
+
+  Treat this as a deterministic verification strategy selector with graceful degradation.
+
+  1. Add capability assessment per chunk:
+      - fetchable: URL present and valid.
+      - mode: text|table|vision.
+      - evidence_strength: length/entropy of verification_text, signature count, locator presence.
+  2. Strategy routing:
+      - text: exact -> partial prefix -> fail.
+      - table: exact(normalized) -> signature regex (ordered tokens, bounded gaps) -> locator-scoped match -> fail.
+  3. Emit structured trace:
+      - match_method, match_count, confidence, failure_reason.
+  4. Maintain deterministic behavior:
+      - Never regex on arbitrary LLM output.
+      - Regex only from ingestion-produced sanitized signatures.
+  5. Observability:
+      - table-match rate, no-match rate, fallback-stage hit distribution, per-source breakdown.
+
+  This gives you reliability under DOM drift/OCR variance without weakening the trust model. The fallback is not optional; it’s the core
+  robustness mechanism for tabular citations.
+
+
+› How do you know if the URL is valid? Like is this a background check I keep running on my URL database all the time?Okay, I get it. What
+  you're saying is correct. Like never rejects check on arbitrary LLM input. Rejects only on ingestion produced sanitized signatures. But I'll
+  tell you the flow of how I'm planning it. First I will use a big LLM like KIMIK2.5 for planning the task. Then the search engine will bring it
+  up. Like the law search. That could be like Quen3VL for vision, for tables. After it takes the data and gives it to K2, the K2 looks at all
+  the chunks that were retrieved by the QUENVL and the K2 decides like okay these are the chunks, these are what it calculated, okay this is
+  correct or this is not correct and then at the end looking at the metadata chunks, K2 simply outputs all the text that it used. Don't you
+  think this will work or will this keep breaking? Like I can provide it in the model adapter layer or like just not the inference layer. Beyond
+  the inference layer I can provide instructions on how to deal with this. Like for system prompt or whatever. I could create like a separate
+  button as well which will invoke a separate system prompt for just dealing with tabular data. So users must select table or something like
+  that. That is possible although not preferred. So let's brainstorm more.
+
+
+• URL validity should be treated as a data quality signal, not a one-time yes/no.
+
+  URL Validity
+
+  1. format valid: parseable URL, allowed domain, not empty.
+  2. fetch valid: GET/HEAD returns expected status (200/301/302, etc).
+  3. content valid: fetched page still looks like the expected document (title/id/hash pattern check).
+
+  You should not recheck every URL constantly. Use a 3-layer policy:
+
+  1. Ingestion-time hard check for every new source_doc_id -> source_url.
+  2. Scheduled health job for existing URLs (daily sample + weekly full, or nightly full if corpus is small).
+  3. Query-time lazy recheck only when a cited URL is stale (for example last checked > 7 or 30 days).
+
+  Store this in metadata or a small table:
+
+  - url_status
+  - url_http_status
+  - url_final_url
+  - url_last_checked_at
+  - url_last_ok_at
+  - url_hash (optional)
+
+  So yes, a background check exists, but it is scheduled and incremental, not "always running on everything."
+
+  ———
+
+  Your proposed K2.5 + Qwen3VL flow can work for answer quality, but it will break for strict verification if it is prompt-only.
+
+  What will break
+
+  1. K2 may output paraphrased/fused text, not literal table cells.
+  2. Vision extraction can reorder or normalize cells differently than source HTML.
+  3. Numeric claims lose row/column grounding.
+  4. Minor source page drift breaks plain text matching.
+  5. Nondeterminism between runs causes unstable verification outcomes.
+
+  Where to enforce
+
+  - Prompt/inference layer: good for behavior shaping.
+  - Adapter/post-processing layer: mandatory for enforcement.
+  - Deterministic checker layer: mandatory for trust.
+
+  If you rely only on "K2 outputs all text it used," you will keep seeing fragile matches.
+
+  ———
+
+  Recommended Architecture (brainstormed)
+
+  1. Keep K2 for reasoning and synthesis.
+  2. Require structured evidence output from K2 (JSON), not free text only.
+  3. Add deterministic verifier in adapter/checker before final answer release.
+
+  Example evidence contract per claim:
+
+  - source_doc_id
+  - numeric_facts (value + row key + column key)
+
+  Then verifier runs fallback ladder:
+
+  3. Locator-assisted table match (table_locator / anchor area).
+  4. Fail closed: mark claim unverified and downgrade confidence.
+
+  This is the key point: LLM proposes evidence, deterministic checker approves evidence.
+
+  ———
+
+  About a separate "table mode" button
+
+  1. Not preferred as primary UX, because users will forget to switch.
+  2. Better default: auto-detect table-heavy queries and auto-enable table-aware pipeline.
+  3. Optional advanced toggle: Strict Table Verification for power users.
+
+  So your instinct is right to keep it mostly automatic.
+
+  ———
+
+  If you want, I can draft:
+
+  1. A concrete evidence JSON schema for K2 output.
+  2. Adapter validation rules (hard fail vs soft fail).
+  3. The exact fallback decision matrix to plug into your checker.
+
+
+› Okay, what if I make the work easy for the LLM? Like the LLM does not have to cite the entire text, it just has to cite the number, the code
+  for whatever it used. And other than that, I think for table data, maybe just provide the... So there are two kinds of sources, right? Like
+  one is every single chunk that was retrieved and one is the chunk actually used by the LLM. It is easier for the chunk that is retrieved, like
+  checker functions easily with that. For retrieved chunks, it's a bit tougher. So let's just figure that part out first and then we will figure
+  out the main way and the fallback.
+
+
+• Yes, this is the right direction.
+  Assuming you meant: retrieved set is easy, used-by-LLM set is harder.
+
+  Define it explicitly:
+
+
+  Fallback
+
+  1. If table exact/signature fails, fall back to chunk-level verification (show source + chunk context).
+  2. If that fails, return unverified_table_claim with source URL and no highlight.
+
+  So yes, “LLM cites codes/IDs only” is good, but only if adapter enforces U ⊆ R deterministically. That is the key piece to build first.
+
+  If you want, I can draft the exact JSON schema + adapter validation rules next.
+
+
+› re th  Then implement this first (before table-specific logic):
+
+    1. Give each retrieved chunk a stable short ID (c1, c2, ...), plus chunk_id, source_doc_id, has_table.
+    2. Force LLM output as JSON only:
+        - answer
+        - used_chunk_ids (IDs like c2, c7)
+    3. In adapter layer, hard-validate:
+        - every used_chunk_id exists in R
+        - no unknown IDs
+        - at least 1 used chunk
+    4. If invalid, do one repair roundtrip (return valid JSON with IDs from provided list only).
+    5. Checker verifies only U (not full R), so signal is cleaner and faster.
+
+    Then add table main/fallback:
+  Okay, I need more details on this section. So, here's what I think would be perfect. First, I will talk about how the response is made and
+  then how the checker will work. Alright. During the response, every single ID will be allocated. Like, every chunk ID is obviously received by
+  the core LLM, which will decide, like, which ones, which chunks are relevant and have been used in the response. Only the chunk ID is to be
+  generated word for word, like at the end, or output as a JSON or whatever. Beyond the chunk ID, nothing else is to be reproduced. What the
+  checker does first, it looks at the chunk ID at the end of the message from LLM. It connects it to the actual chunk within the 64 retrieved
+  chunks. And then, once you quickly press the button, you go directly to the chunk that is relevant for you. So, that should be able to work
+  with the checker, like easily integrated. If you have any suggestions or any discussions further about this, feel free, okay?Or will this
+  cause the same brittle effect that is caused with other methods that I have mentioned? Where I do not see any fallback, like any method that's
+  implementable. How about you like describe it? Please be more detailed when you describe it, okay? It's not enough how you describe it. I need
+  it to be more detailed.
+
+
+• Your design will work, but only if you split verification into two levels and keep a fallback ladder.
+
+  Core answer
+
+  1. chunk-id only attribution is much less brittle than text reproduction.
+  2. If you stop there, it still misses source-truth checks for table claims.
+  3. The robust version is: LLM picks IDs + adapter validates IDs + checker verifies used chunks + source/table fallback.
+
+  Exact flow I recommend
+
+  1. Retrieval step creates a server-side retrieval_manifest for that answer run.
+  2. Each retrieved chunk gets a request-scoped short ID like c01..c64.
+  3. Manifest stores rid, chunk_id, source_doc_id, source_url, has_table, text_hash, page_image_path.
+  4. LLM receives only the allowed IDs and chunk content.
+  5. LLM outputs strict JSON with answer and used_chunk_ids.
+  6. Adapter validates that used_chunk_ids is non-empty and subset of manifest IDs.
+  7. Adapter does one repair call if invalid.
+  8. Checker resolves used_chunk_ids -> real chunks from server manifest.
+  9. UI button opens used chunks directly, not fuzzy-matched text.
+  10. Optional deep-check then verifies against source URL/table signatures.
+
+  What this solves
+
+  1. No fragile parsing of quoted text from LLM.
+  2. No dependency on exact wording or formatting.
+  3. One-click jump to exact retrieved evidence works reliably.
+  4. Works well for table and non-table chunks at provenance level.
+
+  What still breaks if you only do chunk IDs
+
+  1. LLM can choose the wrong chunk ID and still pass subset check.
+  2. Retrieved chunk may be relevant but not actually support numeric table claim.
+  3. Source site can change; retrieved snapshot and live URL may diverge.
+  4. Multi-chunk calculations can be wrong even with valid IDs.
+
+  So chunk IDs fix attribution brittleness, not factual-verification brittleness.
+
+  Implementable fallback ladder
+
+  1. Level 1 Provenance pass: U ⊆ R and IDs valid.
+  2. Level 2 Chunk-anchor pass: claim spans anchored to text/image from used chunks.
+  3. Level 3 Source pass: fetched source contains matching evidence via table signatures.
+  4. Level 4 Manual mode: show used chunk + source URL + warning when Level 3 fails.
+
+  This gives you a real fallback path, not an all-or-nothing checker.
+
+  Minimal JSON contracts
+
+  {
+    "run_id": "run_20260218_abc",
+    "answer": "....",
+    "used_chunk_ids": ["c03", "c17", "c41"]
+  }
+
+    "run_id": "run_20260218_abc",
+    "retrieved": [
+      {
+        "rid": "c03",
+        "chunk_id": "ECFR26_P1_S1_1:c0",
+        "source_doc_id": "ECFR26_P1_S1_1",
+        "source_url": "https://...",
+        "has_table": true,
+        "page_image_path": "..."
+      }
+    ]
+  }
+
+  Checker behavior for your button
+
+  1. User clicks verify.
+  2. Checker reads run_id and used_chunk_ids.
+  3. Checker renders only used chunks first (fast, deterministic).
+  4. If has_table=true, checker shows table image/snippet immediately.
+  5. Checker tries deep source verification in background.
+  6. UI shows status per claim: provenance_ok, source_verified, or manual_review.
+
+  Critical implementation rules
+
+  1. Never trust chunk IDs from client without server-side manifest lookup.
+  2. Keep IDs request-scoped (c01..c64), not global corpus IDs in prompt.
+
+  If you want, next I can give you the exact adapter validator logic and status model (provenance_ok/source_verified/manual_review) as drop-in
+  pseudocode for your current checker endpoints.
+
+
+› • Your design will work, but only if you split verification into two levels and keep a fallback ladder.
+
+    Core answer
+
+    1. chunk-id only attribution is much less brittle than text reproduction.
+    2. If you stop there, it still misses source-truth checks for table claims.
+    3. The robust version is: LLM picks IDs + adapter validates IDs + checker verifies used chunks + source/table fallback.
+
+    Exact flow I recommend
+
+    1. Retrieval step creates a server-side retrieval_manifest for that answer run.
+    2. Each retrieved chunk gets a request-scoped short ID like c01..c64.
+    3. Manifest stores rid, chunk_id, source_doc_id, source_url, has_table, text_hash, page_image_path.
+    4. LLM receives only the allowed IDs and chunk content.
+    5. LLM outputs strict JSON with answer and used_chunk_ids.
+    6. Adapter validates that used_chunk_ids is non-empty and subset of manifest IDs.
+    7. Adapter does one repair call if invalid.
+    8. Checker resolves used_chunk_ids -> real chunks from server manifest.
+    9. UI button opens used chunks directly, not fuzzy-matched text.
+    10. Optional deep-check then verifies against source URL/table signatures.
+
+    What this solves
+  I still did not understand, man. You need to be way more detailed and use an exemplified workflow so that I can actually understand what's
+  happening here. Like wha what's your problem? Why can't you be more detailed?
+
+
+• The missing piece is this distinction:
+
+  1. Provenance check: “Did the model use retrieved chunks only?”
+  2. Source-truth check: “Do those chunks actually match the live source/table?”
+
+  Your chunk-ID idea solves #1 very well. It does not fully solve #2 by itself.
+
+  Concrete End-to-End Workflow (with real example)
+
+  1. User asks: “What does the eCFR table say about X?”
+  2. Retrieval returns 64 chunks.
+  3. Server assigns request-scoped IDs:
+      - c01 ... c64
+  4. Server writes a retrieval_manifest row set (DB/Redis) keyed by run_id.
+
+  Example manifest rows:
+
+  {
+    "run_id": "run_2026_02_18_001",
+    "rid": "c07",
+    "chunk_id": "ECFR26_P1_S1_1:c0",
+    "source_doc_id": "ECFR26_P1_S1_1",
+    "source_url": "https://www.ecfr.gov/current/title-26/part-1/section-1.1",
+    "has_table": true,
+    "text_hash": "sha256:...",
+    "page_image_path": "C:/.../c07.png",
+    "verification_text": "normalized table text...",
+    "table_signatures": ["annual exclusion", "2026", "19000"]
+  }
+
+  5. LLM prompt includes only allowed IDs and chunk content.
+  6. LLM must output strict JSON:
+
+  {
+    "answer": "....",
+    "used_chunk_ids": ["c07", "c13"]
+  }
+
+  7. Adapter validates:
+      - used_chunk_ids exists
+      - not empty
+      - every ID is in manifest for that run_id
+  8. If invalid, adapter runs one repair call:
+      - “Return valid JSON. Allowed IDs: c01..c64.”
+  9. Final answer saved with:
+      - run_id
+      - answer_text
+      - used_chunk_ids
+
+  ———
+
+  What happens when user clicks Verify
+
+  1. UI sends run_id (or answer_id mapped to run_id).
+  2. Checker loads manifest + saved used_chunk_ids.
+  3. Checker resolves IDs to real chunks directly.
+  4. UI immediately shows those exact chunks.
+     This is fast and deterministic.
+
+  That is your quick provenance verification.
+
+  ———
+
+  Deep verification path (for source/table truth)
+
+  For each used chunk:
+
+  1. If has_table=false:
+      - match chunk text against fetched source text
+      - status: SOURCE_VERIFIED or SOURCE_WEAK or SOURCE_UNVERIFIED
+  2. If has_table=true:
+      - fetch source_url
+      - parse table text from source HTML
+      - try matching verification_text
+      - if miss, try table_signatures
+      - if miss, use locator hint (table index/caption area)
+      - produce status
+
+  Possible statuses:
+
+  - PROVENANCE_OK (used IDs are valid subset of retrieved IDs)
+  - SOURCE_VERIFIED (table/text matched source strongly)
+  - SOURCE_WEAK (partial signature match)
+  - MANUAL_REVIEW (could not verify against source)
+
+  ———
+
+  Exactly where fallback exists
+
+  Fallback ladder for table chunk c07:
+
+  1. Exact normalized table match on verification_text
+  2. Signature match on sanitized tokens (table_signatures)
+  3. Locator-scoped search near expected table area
+  4. Fail closed to MANUAL_REVIEW with:
+      - source URL
+      - retrieved chunk snapshot
+      - warning banner
+
+  So yes, fallback is fully implementable and explicit.
+
+  Why this is less brittle than quote-matching LLM output
+
+  1. You no longer depend on LLM reproducing exact text.
+  2. IDs are deterministic and validated server-side.
+  3. Even if model paraphrases, provenance still works.
+  4. Deep source check is deterministic and non-LLM.
+
+  ———
+
+  What can still go wrong (important)
+
+  1. Model may pick wrong valid ID (c12 instead of c07).
+  2. Provenance still passes, but source-truth may fail.
+  3. That is why you need both levels, not one.
+
+  ———
+
+  Minimal implementation order
+
+  1. Implement manifest + used_chunk_ids JSON contract.
+  2. Implement adapter validation + one repair round.
+  3. Implement quick verify button (used IDs -> chunks).
+  4. Add deep table fallback ladder.
+
+  If you want, next message I can give you exact API request/response shapes for:
+
+  1. /ask
+  2. /checker/verify-quick
+  3. /checker/verify-deep
+     so you can wire this with minimal refactor.
+
+
+› Okay, so from what I understood so far, and correct me if I'm wrong, so first there's a check which just ensures that the retrieved chunk was actually used or not. And if it was not, then the verification
+  fails. The second step is the link build, or what is it? Can you like elaborate a bit more on this part and focus more on the flow of logic and the data pipeline?
+
+
+• You’re very close. One correction:
+
+  retrieved but not used is not a failure.
+  Failure is when model claims a used ID that is not in retrieved set.
+
+  Rule
+
+  - R = retrieved IDs (c01..c64)
+  - U = model used_chunk_ids
+  - pass if U is non-empty and U ⊆ R
+  - fail if U is empty or contains unknown IDs
+
+  Example:
+
+  - R = {c01,c02,c03,c04}
+  - U = {c02,c03} -> pass (c01,c04 are just unused)
+  - U = {c02,c09} -> fail (c09 unknown)
+
+  ———
+
+  What “second step” is
+  Yes, link build is part of it, but the real step is Source Resolution + Fetch Plan.
+
+  Flow of logic + data pipeline
+
+  1. Retrieval stage
+     Input: user query
+     Output: 64 chunks with metadata and short IDs (c01..c64)
+     Stored as retrieval_manifest with fields like rid, chunk_id, source_doc_id, source_url, has_table.
+  2. LLM answer stage
+     Input: prompt containing chunks + allowed IDs
+     Output: strict JSON:
+     answer, used_chunk_ids.
+  3. Provenance validation stage (fast check)
+     Input: used_chunk_ids, retrieval_manifest
+     Logic:
+
+  - JSON valid?
+  - used_chunk_ids non-empty?
+  - every ID exists in manifest?
+    Output:
+  - PROVENANCE_OK or PROVENANCE_FAIL.
+
+  4. Source resolution stage (this is your “link build”)
+     Input: validated used IDs
+     Logic:
+
+  - resolve each used ID -> manifest row
+  - group by source_doc_id (avoid duplicate fetches)
+  - choose URL per document (official_source_url if present, else source_url)
+  - URL format/domain check
+    Output:
+  - fetch task list: {source_doc_id, url, related_used_ids[]}
+
+  5. Fetch stage
+     Input: fetch task list
+     Logic:
+
+  - fetch each URL (with cache/TTL)
+  - capture final URL, status code, fetched HTML/text
+    Output:
+  - fetched document map keyed by source_doc_id.
+
+  6. Deep verification stage
+     Input: used chunk rows + fetched docs
+     Logic for non-table chunk:
+
+  - exact verification_text match
+  - signature regex fallback (table_signatures)
+  - locator fallback (table_locator)
+    Output per used chunk:
+  - SOURCE_VERIFIED, SOURCE_PARTIAL, or MANUAL_REVIEW.
+
+  7. Report stage
+     Output:
+
+  - overall status
+  - per-chunk status
+  - links
+  - one-click jump to used chunks.
+
+  ———
+
+  Important status semantics
+
+  - PROVENANCE_FAIL = hard fail (answer evidence mapping is invalid)
+  - PROVENANCE_OK + SOURCE_UNVERIFIED = soft fail/manual review (mapping is valid, source proof weak)
+
+  So the pipeline is two levels:
+
+  1. ID integrity (deterministic)
+  2. Source truth (deterministic + fallback)
+
+  If you want, I can next give you exact request/response schemas for:
+
+  1. /ask
+  2. /checker/verify-quick (provenance only)
+  3. /checker/verify-deep (source + table fallback)
+
+
+› So out of three main edits, this is going to be the first one. What I need you to do is I need you to give me all the detail of the final plan
+  that we discussed up to so that I can give it to my implementation AI. Remember, focus is on clearly and legibly explaining how the data flow
+  is working.and how the logic flow will also occur. So give me something that I can copy paste into the other terminal so that that AI agent
+  understands instantly. And make the plan detailed so that I can also read and verify once before pasting.
+
+
+• Copy-Paste Plan (Edit 1 of 3): Deterministic Used-Chunk Verification + Source Resolution
+
+  IMPLEMENTATION PLAN
+  Title: Edit 1/3 - Deterministic Provenance Check + Source Resolution Pipeline
+  Goal: Replace brittle text/citation-based verification with chunk-ID-based verification, then build source fetch plans from validated used
+  chunks.
+
+  ================================================================
+  1) SCOPE
+  ================================================================
+  1.1 In scope
+  1. Build request-scoped retrieved chunk IDs (c01..c64).
+  2. Force LLM to return strict JSON with used_chunk_ids.
+  3. Validate used_chunk_ids server-side with hard rules.
+  4. Build checker flow that verifies only used chunks.
+  5. Add source resolution (link build) from used chunks.
+  6. Add explicit status model and failure handling.
+  7. Keep old checker endpoint for backward compatibility until cutover.
+
+  1.2 Out of scope for Edit 1
+  1. Advanced table matching heuristics.
+  2. OCR/table parser improvements.
+  3. Departmental contradiction routing.
+  4. Prompt-quality tuning beyond strict JSON compliance.
+
+  ================================================================
+  2) CORE DEFINITIONS
+  ================================================================
+  2.1 R (retrieved set)
+  R = all chunk short IDs assigned in this answer run, example: {c01..c64}.
+
+  2.2 U (used set)
+  U = used_chunk_ids returned by LLM for the final answer.
+
+  2.3 Provenance validity rule
+  PASS if:
+  1. U is present.
+  2. U is non-empty.
+  3. Every u in U exists in R.
+  Equivalent: U ⊆ R and |U| >= 1.
+
+  FAIL if:
+  1. U is empty.
+  2. Any u not in R.
+  3. JSON malformed and not repairable in one retry.
+
+  Important clarification:
+  Retrieved-but-unused chunks are normal and do NOT fail validation.
+
+  ================================================================
+  3) HIGH-LEVEL DATA FLOW
+  ================================================================
+  3.1 Generation path
+  1. User query enters search pipeline.
+  2. Retrieval returns top-K chunks (default 64).
+  3. Server assigns short IDs c01..c64 and creates run_id.
+  4. Server persists retrieval_manifest for run_id.
+  5. LLM receives allowed IDs + chunk content.
+  6. LLM returns strict JSON: answer + used_chunk_ids.
+  7. Adapter validates U against manifest R.
+  8. If invalid, do one repair call.
+  9. If still invalid, return controlled failure or mark answer unverified.
+  10. Save answer with run_id + validated used_chunk_ids.
+
+  3.2 Verification path
+  1. User presses Verify button.
+  2. Checker loads answer trace by answer_id/run_id.
+  3. Checker resolves used_chunk_ids -> real chunk rows via manifest.
+  4. Checker returns quick evidence view from used chunks immediately.
+  5. Checker builds source fetch plan by grouping used chunks by source_doc_id.
+  6. Optional deep-check runs source fetch and matching (hook for Edit 2).
+
+  ================================================================
+  4) LOGIC FLOW (DETAILED)
+  ================================================================
+  4.1 Retrieval manifest creation
+  For each retrieved chunk:
+  1. Assign rid = cNN with stable order for that run.
+  2. Store fields:
+  run_id, rid, chunk_id, source_doc_id, source_url, official_source_url(optional),
+  has_table, text_hash, chunk_text_excerpt, page_image_path, page_image_rel_path,
+  created_at, expires_at.
+
+  4.2 Prompt contract to LLM
+  LLM must output JSON only:
+  {
+    "answer": "...",
+    "used_chunk_ids": ["c07","c13"]
+  }
+  No prose outside JSON.
+  No invented IDs.
+
+  4.3 Adapter validation algorithm
+  1. Parse JSON.
+  2. Normalize used_chunk_ids:
+  uppercase/lowercase as chosen standard, trim spaces, dedupe preserving order.
+  3. Check non-empty.
+  4. Check subset against manifest IDs for run_id.
+  5. If invalid:
+  run one repair prompt:
+  "Return valid JSON only. Allowed IDs: c01..c64. Keep answer text."
+  6. Re-validate once.
+  7. If still invalid:
+  set status PROVENANCE_FAIL and stop deep verification.
+
+  4.4 Source resolution (this is the “link build” step)
+  Input: validated used chunk rows.
+  Steps:
+  1. Group used rows by source_doc_id.
+  2. For each source_doc_id choose URL:
+  official_source_url first, else source_url.
+  3. Validate URL syntax + allowed domain policy.
+  4. Build fetch queue entries:
+  {source_doc_id, url, used_rids[], has_table_any, priority}.
+  5. Return fetch queue to checker/deep verifier.
+
+  4.5 Quick checker behavior
+  1. Does not parse citations from answer text.
+  2. Uses run_id + used_chunk_ids only.
+  3. Returns direct mapping:
+  used rid -> chunk text -> source_doc_id -> source_url.
+  4. UI can jump directly to exact used chunk.
+
+  4.6 Deep verification skeleton (hook for next edit)
+  1. For non-table chunks:
+  exact normalized text check, then partial check.
+  2. For table chunks:
+  placeholder now; will be full fallback ladder in Edit 2.
+  3. If deep check unavailable/fails:
+  keep PROVENANCE_OK and mark SOURCE_UNVERIFIED.
+
+  ================================================================
+  5) STATUS MODEL
+  ================================================================
+  5.1 Answer-level statuses
+  1. PROVENANCE_OK
+  2. PROVENANCE_FAIL_JSON
+  3. PROVENANCE_FAIL_EMPTY_USED_SET
+  4. PROVENANCE_FAIL_UNKNOWN_ID
+  5. PROVENANCE_FAIL_REPAIR_EXHAUSTED
+
+  5.2 Chunk/source-level statuses
+  1. SOURCE_RESOLVED_URL
+  2. SOURCE_MISSING_URL
+  3. SOURCE_URL_INVALID
+  4. SOURCE_FETCH_OK
+  5. SOURCE_FETCH_FAIL
+  6. SOURCE_VERIFIED
+  7. SOURCE_UNVERIFIED
+  8. MANUAL_REVIEW_REQUIRED
+
+  ================================================================
+  6) API CONTRACTS
+  ================================================================
+  6.1 Ask endpoint response contract
+  Return:
+  1. answer_id
+  2. run_id
+  3. answer
+  4. used_chunk_ids
+  5. provenance_status
+
+  6.2 Quick verify endpoint
+  POST /checker/verify-quick
+  Input:
+  { "answer_id": "..."} or {"run_id":"..."}
+  Output:
+  1. provenance_status
+  2. used_chunks array with rid, chunk_id, source_doc_id, source_url, has_table, excerpt
+  3. source_resolution_summary
+
+  6.3 Deep verify endpoint (optional in this edit but add contract now)
+  POST /checker/verify-deep
+  Input:
+  { "answer_id":"..." } or {"run_id":"..."}
+  Output:
+  1. provenance_status
+  2. source_status_per_doc
+  3. verification_blocks (compatible with existing checker UI)
+  4. overall_verification_status
+
+  ================================================================
+  7) STORAGE PLAN
+  ================================================================
+  7.1 retrieval_manifest store
+  Use SQLite/Postgres/Redis. Must support lookup by run_id and rid.
+  TTL policy recommended if store is ephemeral.
+
+  7.2 answer_trace store
+  Fields:
+  answer_id, run_id, used_chunk_ids_json, provenance_status,
+  repair_attempted, created_at.
+
+  7.3 Security rule
+  Never trust client-provided chunk metadata.
+  Only resolve used IDs from server-side retrieval_manifest for that run_id.
+
+  ================================================================
+  8) FILE CHANGE PLAN (MAP TO CURRENT BACKEND)
+  ================================================================
+  8.1 In `SLSMAIN.py` (or query orchestration layer)
+  1. After retrieval, assign c01..c64.
+  2. Persist retrieval_manifest with run_id.
+  3. Modify generation prompt to strict JSON contract.
+  4. Parse and validate used_chunk_ids with one repair attempt.
+  5. Save answer_trace and return run_id/used IDs.
+
+  8.2 In model adapter/inference wrapper
+  1. Add strict JSON parser.
+  2. Add repair prompt function.
+  3. Add normalization + validation utility for used IDs.
+
+  8.3 In `checker.py`
+  1. Add /checker/verify-quick endpoint.
+  2. Add server-side resolver run_id + used IDs -> chunks.
+  3. Add source resolution function (official_source_url > source_url).
+  4. Add status model in response.
+  5. Keep old /checker/verify and /checker/highlight for backward compatibility during migration.
+
+  ================================================================
+  9) FAILURE HANDLING + FALLBACK
+  ================================================================
+  9.1 Provenance fallback
+  1. If first JSON invalid -> repair once.
+  2. If repair fails -> PROVENANCE_FAIL and block “verified” badge.
+
+  9.2 Source fallback
+  1. If URL missing/invalid -> SOURCE_UNVERIFIED + manual review.
+  2. If fetch fails -> SOURCE_UNVERIFIED + manual review.
+  3. Quick verify still returns used chunks even when deep source check fails.
+
+  9.3 UX fallback behavior
+  1. Always show used chunks when PROVENANCE_OK.
+  2. Show warning banner when source check not completed or failed.
+  3. Never silently upgrade unverified results to verified.
+
+  ================================================================
+  10) ACCEPTANCE CRITERIA (EDIT 1 DONE WHEN ALL PASS)
+  ================================================================
+  1. 100% of successful answers have non-empty used_chunk_ids.
+  2. 0 answers accepted with used IDs outside retrieved manifest.
+  3. Verify button opens exact used chunks without fuzzy matching.
+
+  ================================================================
+  11.1 Unit tests
+  1. validate_used_ids: subset pass.
+  2. validate_used_ids: unknown ID fail.
+  3. validate_used_ids: empty set fail.
+  4. JSON parse + one repair behavior.
+  5. URL selection priority official_source_url then source_url.
+  6. Dedup behavior for repeated used IDs.
+
+  11.2 Integration tests
+  1. End-to-end ask call returns run_id + used IDs.
+  2. verify-quick returns only used chunks, not all retrieved chunks.
+  3. forged client used IDs are ignored if not in server manifest.
+  4. expired run_id returns controlled error.
+  5. deep verify gracefully degrades to SOURCE_UNVERIFIED.
+
+  ================================================================
+  12) ROLLOUT STRATEGY
+  ================================================================
+  1. Add feature flag: checker_mode = legacy|id_based|hybrid.
+  2. Run hybrid in shadow mode and compare logs for 3-7 days.
+  3. Promote id_based to default after metrics pass.
+  4. Remove legacy citation parsing only after stable production window.
+
+  END OF EDIT 1 PLAN
+
+  If you want, I can convert this into a task checklist tied to specific functions in your current checker.py and SLSMAIN.py so your
+  implementation AI can execute file-by-file with minimal ambiguity.
+
+
+› Okay, let's just do a second version of this. You need to explain to me why are we use generating provenance time IDs. Like what's the need
+  for that? Why can't we just use the original chunk ID that they have? The flow remains more efficient, less variables to deal with.
+
+
+• You can absolutely use original chunk_id. Request-scoped provenance IDs (c01..c64) are optional, not mandatory.
+
+  Why short provenance IDs were proposed
+
+  1. They reduce model typo risk. c07 is harder to misspell than long IDs like ECFR26_P1_S1_1:c0.
+  2. They reduce prompt/output tokens.
+  3. They isolate you from future chunk_id format changes.
+  4. They prevent cross-turn stale references more cleanly.
+  5. They make UI references cleaner for humans.
+
+  Why your approach (original IDs) is valid
+
+  1. Fewer moving parts.
+  2. No extra ID mapping for LLM output.
+  3. Easier debugging because the model cites real backend IDs directly.
+
+  What must still exist even without provenance IDs
+
+  1. run_id-scoped retrieval manifest.
+  2. Exact allowlist validation: used_chunk_ids ⊆ retrieved_chunk_ids_for_run.
+  3. One repair attempt for invalid JSON/IDs.
+  ———
+
+  ### Version 2 Flow (No Short IDs, Use Original chunk_id)
+
+  3. Prompt LLM with chunks and explicit rule: “Return JSON only. used_chunk_ids must be exact values from this list.”
+  4. LLM returns:
+
+  {
+    "answer": "...",
+    "used_chunk_ids": ["ECFR26_P1_S1_1:c0", "CASEny_12345:c2"]
+  }
+
+  5. Adapter validates:
+      - JSON parse success
+      - used_chunk_ids non-empty
+      - every ID exists in manifest for that run_id
+  6. If invalid, do one repair roundtrip.
+  7. Save answer with run_id + validated used_chunk_ids.
+  8. Checker verify button resolves those IDs directly from manifest.
+  9. Source resolution groups by source_doc_id, builds fetch plan.
+  10. Deep/table verification runs on used chunks only.
+
+  ———
+
+  ### Bottom line
+
+  Use original chunk_id if you want simpler plumbing.
+  Short provenance IDs are a reliability optimization, not a hard requirement.
+  If your adapter enforces strict subset validation against a run_id manifest, the pipeline is still robust.
+
+
+› Okay, so I will be g c copying the plan you gave before this response. So the response before the last one. That I will be copy pasting, but I
+  have had difficulty understanding because you were not explaining it very well. So I get it, provenance, time, verification IDs. But what you
+  must do isto understand it one final time, but make it easier for me to understand. Explain it like I'm five years old and then explain it
+  like I'm a very senior data scientist.
+
+
+• Like You’re 5
+  Imagine you asked a question, and I pulled 64 books from a shelf.
+
+  1. I put a sticker on each book for this question only: c01, c02, ..., c64.
+  2. The robot answers your question and says: “I used c07 and c13.”
+  3. The checker looks at your 64-book pile and asks:
+     Are c07 and c13 really in this pile?
+  4. If yes, good. If robot says c99 (not in pile), fail.
+  5. Then checker opens the real books behind c07 and c13, and gives you the exact pages and links.
+  6. If table proof is hard, it still shows the used chunk and source link with a warning.
+
+  Why stickers?
+
+  1. Easy names, fewer robot typos.
+  2. Only valid for this one question, so old IDs don’t leak in.
+  3. Faster and cleaner output.
+
+  Can you skip stickers and use original big IDs? Yes. Same game, harder names.
+
+  ———
+
+  Like You’re a Senior Data Scientist
+  This is a deterministic provenance gate plus optional deep source verification.
+
+  1. For each answer run r, create retrieved set R_r from top-K chunks.
+  2. Persist manifest M_r keyed by run_id:
+     {id, chunk_id, source_doc_id, source_url, has_table, hashes, paths...}.
+  3. LLM outputs strict JSON: {answer, used_chunk_ids}.
+  4. Provenance pass condition:
+     U_r != ∅ and U_r ⊆ R_r.
+  5. One repair attempt for malformed JSON or invalid IDs.
+  6. Checker resolves U_r via M_r and returns immediate evidence view.
+  7. Source resolution groups used chunks by source_doc_id and builds fetch plan.
+  8. Deep check (current/future): text/table matching + fallback statuses.
+
+  Why run-scoped provenance IDs (c01..c64)?
+
+  1. Lower token cost and lower edit distance error rate.
+  2. Strong run scoping and stale-reference isolation.
+  3. Decouples model-facing IDs from internal ID schema evolution.
+
+  Why original chunk_id can still work:
+
+  1. Less plumbing, no mapping layer.
+  2. Same correctness if you enforce exact allowlist membership against M_r.
+  3. Requires strict normalization and exact match (no fuzzy/prefix logic).
+
+  So the core mechanism is not “short IDs.”
+  The core mechanism is: server-side manifest + strict set-containment validation + resolver-based checker.
+  Short IDs are an optimization; manifest validation is the guarantee.

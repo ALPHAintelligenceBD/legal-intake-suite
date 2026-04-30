@@ -1,0 +1,18 @@
+# wage_loss_note_style
+- Scenario ID: `PI-0044`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:209`
+- Source Excerpt: "49-year-old male was involved in a motorcycle accident and the insurance company argued that our client was at fault. Despite this, we were able to obtain the full policy limits of $100,000 without the need to file a lawsuit."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-73233
+  - police_report_number: PR-73233
+- Outcome Snapshot: $100,000 policy_limit_settlement

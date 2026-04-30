@@ -1,0 +1,18 @@
+# incident_report_style
+- Scenario ID: `PI-0031`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:150`
+- Source Excerpt: "19-year-old student visiting Florida on spring break was struck by a vehicle while crossing the street. The student suffered permanent..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: clear_fault
+  - claim_number: CLM-12792
+  - police_report_number: PR-12792
+- Outcome Snapshot: $4,650,000 reported_result

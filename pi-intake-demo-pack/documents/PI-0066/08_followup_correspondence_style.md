@@ -1,0 +1,18 @@
+# followup_correspondence_style
+- Scenario ID: `PI-0066`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:319`
+- Source Excerpt: "The firm recently settled a workers compensation case for $170,000.00 for a client who was injured when a wooden box fell on him and he suffered injuries to his head, neck, left shoulder and left hand. The injured worker was initially seen in the emergency..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-81891
+  - police_report_number: PR-81891
+- Outcome Snapshot: $170,000.00 reported_result

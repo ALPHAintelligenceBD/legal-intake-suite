@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0095`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:109`
+- Source Excerpt: "case also became a legal malpractice case when an attorney failed to file suit within the appropriate time period for these type of claims. As a result, the client’s statute of limitations ran out, and she was unable to receive compensation for her sufferin..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-92861
+  - police_report_number: PR-92861
+- Outcome Snapshot: $2,000,000 settlement

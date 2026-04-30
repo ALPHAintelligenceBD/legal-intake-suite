@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacce Intake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <p class="eyebrow">Legal Intake Engine</p>
+                <h1>Client Intake</h1>
+            </div>
+            <nav class="top-actions">
+                <a href="/dashboard" class="btn btn-ghost">Open Dashboard</a>
+            </nav>
+        </header>
+
+        <main class="intake-layout">
+            <section class="intake-main">
+                <div class="milestones" id="milestones"></div>
+
+                <section class="card progress-card">
+                    <div class="progress-row">
+                        <p class="progress-label">Intake Progress</p>
+                        <p class="progress-value mono" id="progressValue">0%</p>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-note" id="progressNote">Form 60% / Follow-up Chat 40%</p>
+                </section>
+
+                <section class="status-banner hidden" id="statusBanner"></section>
+
+                <section class="card start-card" id="startPane">
+                    <h2>Start Your Case Review</h2>
+                    <p class="helper">
+                        This starts with a quick form. We collect essentials first, then ask follow-up chat questions.
+                    </p>
+                    <form id="startForm" class="stack-form">
+                        <label class="field">
+                            <span class="field-label">Firm Slug</span>
+                            <input id="firmSlug" name="firm_slug" type="text" value="test-firm" autocomplete="off">
+                        </label>
+                        <fieldset class="field">
+                            <legend class="field-label">Case Type</legend>
+                            <div class="choice-grid">
+                                <label class="choice-card">
+                                    <input type="radio" name="case_type" value="auto_accident" checked>
+                                    <span>Auto Accident</span>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="radio" name="case_type" value="slip_and_fall">
+                                    <span>Slip &amp; Fall</span>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="radio" name="case_type" value="other_pi">
+                                    <span>Other PI</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                        <button class="btn btn-primary" type="submit">Continue</button>
+                    </form>
+                </section>
+
+                <section class="card hidden" id="formPane">
+                    <div class="section-head">
+                        <h2 id="formTitle">Step</h2>
+                        <p class="helper" id="formHelper">Answer one step at a time.</p>
+                    </div>
+                    <form id="stepForm" class="stack-form"></form>
+                </section>
+
+                <section class="card chat-card hidden" id="chatPane">
+                    <div class="chat-header">
+                        <h2>Follow-up Chat</h2>
+                        <p class="helper mono" id="chatCounter">Question 0 of 0</p>
+                    </div>
+                    <div id="conversation" class="conversation"></div>
+                    <form id="chatResponseForm" class="stack-form chat-response"></form>
+                    <div class="chat-actions">
+                        <button id="finishEarlyBtn" class="btn btn-ghost" type="button">Finish Intake Now</button>
+                    </div>
+                </section>
+
+                <section class="card hidden" id="postPane">
+                    <h2>Intake Complete</h2>
+                    <p class="helper">
+                        Can you provide some additional details so we can process faster?
+                    </p>
+                    <form id="postForm" class="stack-form">
+                        <label class="field">
+                            <span class="field-label">Opponent / At-Fault Party (optional)</span>
+                            <input id="postOpponent" type="text" placeholder="Example: ABC Trucking Inc.">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Any extra detail we should know? (optional)</span>
+                            <textarea id="postNotes" rows="4" placeholder="Add anything that helps us evaluate quickly."></textarea>
+                        </label>
+                        <fieldset class="field">
+                            <legend class="field-label">Common Documents You Can Upload (optional)</legend>
+                            <div class="checkbox-grid">
+                                <label><input type="checkbox" value="police_report"> Police report</label>
+                                <label><input type="checkbox" value="medical_records"> Medical records</label>
+                                <label><input type="checkbox" value="insurance_docs"> Insurance documents</label>
+                                <label><input type="checkbox" value="photos"> Incident photos</label>
+                            </div>
+                        </fieldset>
+                        <button class="btn btn-primary" type="submit">Finalize Intake</button>
+                    </form>
+                </section>
+
+                <section class="card hidden" id="finishPane">
+                    <h2>Submission Received</h2>
+                    <div id="finishSummary"></div>
+                </section>
+            </section>
+
+            <aside class="facts-panel">
+                <section class="card">
+                    <h3>Captured Facts</h3>
+                    <dl class="facts-list" id="factsList"></dl>
+                </section>
+                <section class="card">
+                    <h3>Documents</h3>
+                    <label class="upload-zone" for="docUpload">
+                        <input id="docUpload" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                        <span class="upload-title">Attach Document</span>
+                        <span class="helper">PDF, JPG, JPEG, PNG up to 10MB</span>
+                    </label>
+                    <div id="docList" class="chip-list"></div>
+                </section>
+            </aside>
+        </main>
+    </div>
+    <script src="/static/intake.js" defer></script>
+</body>
+</html>

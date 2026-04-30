@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0038`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:174`
+- Source Excerpt: "50-year-old woman was driving a school bus when the defendant driving a pickup truck swerved into the lane of our..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-98593
+  - police_report_number: PR-98593
+- Outcome Snapshot: $171,500 reported_result

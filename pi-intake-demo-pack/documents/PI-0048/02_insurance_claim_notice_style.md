@@ -1,0 +1,18 @@
+# insurance_claim_notice_style
+- Scenario ID: `PI-0048`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:223`
+- Source Excerpt: "Client was in a motor vehicle accident and sustained a broken pelvis, as well as neck and back injuries. Our..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: no_treatment_yet
+  - liability_indicator: unknown
+  - claim_number: CLM-76955
+  - police_report_number: PR-76955
+- Outcome Snapshot: $100,000 policy_limit_settlement

@@ -1,0 +1,18 @@
+# medical_visit_summary_style
+- Scenario ID: `PI-0089`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:429`
+- Source Excerpt: "52-year-old woman tripped and fell on a wooden pallet that was being used as step into an elevated alley. As..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: no_treatment_yet
+  - liability_indicator: unknown
+  - claim_number: CLM-10089
+  - police_report_number: PR-10089
+- Outcome Snapshot: $117,500 reported_result

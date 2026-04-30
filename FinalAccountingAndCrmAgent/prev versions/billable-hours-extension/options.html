@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billable Hours Tracker - Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #f3f4f6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1a1a2e;
+    }
+
+    .card p {
+      color: #6b7280;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #4b5563;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e5e7eb;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #dc2626;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .domain-list {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+
+    .domain-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .domain-item:last-child {
+      border-bottom: none;
+    }
+
+    .domain-item span {
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .domain-item button {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .domain-item button:hover {
+      text-decoration: underline;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .status-msg.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-msg.error {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .status-msg.hidden {
+      display: none;
+    }
+
+    .not-logged-in {
+      text-align: center;
+      padding: 48px 24px;
+      color: #6b7280;
+    }
+
+    .not-logged-in p {
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Billable Hours Tracker</h1>
+      <p class="subtitle">Extension Settings</p>
+    </header>
+
+    <!-- Not logged in state -->
+    <div id="notLoggedIn" class="card not-logged-in hidden">
+      <p>Please log in through the extension popup to access settings.</p>
+    </div>
+
+    <!-- Blocklist Management -->
+    <div id="blocklistCard" class="card hidden">
+      <h2>Domain Blocklist</h2>
+      <p>
+        Activity on these domains will not be tracked. Personal and non-work sites
+        are excluded by default.
+      </p>
+
+      <!-- Add domain form -->
+      <div class="form-group">
+        <label>Add Domain</label>
+        <div class="input-row">
+          <input type="text" id="newDomain" placeholder="example.com">
+          <button id="addDomainBtn" class="btn btn-primary">Add</button>
+        </div>
+      </div>
+
+      <!-- Domain list -->
+      <div class="domain-list" id="domainList">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <div class="button-group">
+        <button id="resetBlocklist" class="btn btn-secondary">Reset to Defaults</button>
+      </div>
+
+      <div id="blocklistStatus" class="status-msg hidden"></div>
+    </div>
+
+    <!-- API Configuration -->
+    <div id="apiCard" class="card hidden">
+      <h2>API Configuration</h2>
+      <p>Configure the backend server URL. Only change if you're self-hosting.</p>
+
+      <div class="form-group">
+        <label>Backend URL</label>
+        <input type="text" id="apiUrl" placeholder="http://localhost:8000">
+      </div>
+
+      <button id="saveApiUrl" class="btn btn-primary">Save</button>
+
+      <div id="apiStatus" class="status-msg hidden"></div>
+    </div>
+
+    <!-- Account Info -->
+    <div id="accountCard" class="card hidden">
+      <h2>Account</h2>
+      <p>Logged in as: <strong id="accountEmail"></strong></p>
+
+      <div class="button-group">
+        <button id="logoutBtn" class="btn btn-danger">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0061`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:290`
+- Source Excerpt: "The client, an injured worker employed by a utility company affiliated with the municipality, recently concluded their case. The worker..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-80150
+  - police_report_number: PR-80150
+- Outcome Snapshot: $250,000 reported_result

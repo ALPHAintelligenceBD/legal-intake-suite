@@ -1,0 +1,18 @@
+# insurance_claim_notice_style
+- Scenario ID: `PI-0100`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:139`
+- Source Excerpt: "A Vero Beach man was riding his vintage motorcycle when a truck turned into him, hitting him as if he wasn’t even there. The firm pursued the case in Indian River County and was successful in the recovery of one million dollars for the client."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-62437
+  - police_report_number: PR-62437
+- Outcome Snapshot: $1,000,000 reported_result

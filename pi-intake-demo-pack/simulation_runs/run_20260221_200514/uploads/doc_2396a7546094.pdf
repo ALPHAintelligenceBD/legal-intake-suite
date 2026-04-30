@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0092`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:98`
+- Source Excerpt: "A 40-year-old mother of three was admitted to a hospital for a routine urological surgery. Post-surgery, she was given an epidural for the pain. Overnight, her blood pressure dropped, causing her to become hypovolemic."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: surgery
+  - liability_indicator: unknown
+  - claim_number: CLM-64573
+  - police_report_number: PR-64573
+- Outcome Snapshot: $4,000,000 settlement

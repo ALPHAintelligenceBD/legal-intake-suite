@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0087`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:423`
+- Source Excerpt: "Client tripped and fell on uneven pavement within her own apartment complex. Our client injured her lower back and required..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-09843
+  - police_report_number: PR-09843
+- Outcome Snapshot: $200,000 reported_result

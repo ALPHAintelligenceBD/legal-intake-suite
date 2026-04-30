@@ -1,0 +1,159 @@
+{
+    "id": "daca_tps",
+    "name": "DACA / TPS",
+    "practice_area": "immigration",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of immigration matter is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "family_based", "label": "Family-Based Immigration"},
+                        {"value": "employment_based", "label": "Employment-Based Immigration"},
+                        {"value": "asylum_refugee", "label": "Asylum / Refugee"},
+                        {"value": "naturalization", "label": "Naturalization (Citizenship)"},
+                        {"value": "daca_tps", "label": "DACA / TPS"},
+                        {"value": "removal_defense", "label": "Removal Defense"},
+                        {"value": "other_immigration", "label": "Other Immigration Matter"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "family_based": "__template:family_based:step_2_fb",
+                    "employment_based": "__template:employment_based:step_2_eb",
+                    "asylum_refugee": "__template:asylum_refugee:step_2_ar",
+                    "naturalization": "__template:naturalization:step_2_nat",
+                    "daca_tps": "step_2_dt",
+                    "removal_defense": "__template:removal_defense:step_2_rd",
+                    "other_immigration": "__template:other_immigration:step_2_oi"
+                }
+            }
+        },
+        {
+            "id": "step_2_dt",
+            "title": "Which program are you applying for or renewing?",
+            "fields": [
+                {
+                    "key": "program_type",
+                    "type": "single_select",
+                    "label": "Program",
+                    "required": true,
+                    "options": [
+                        {"value": "daca", "label": "DACA (Deferred Action for Childhood Arrivals)"},
+                        {"value": "tps", "label": "TPS (Temporary Protected Status)"}
+                    ]
+                }
+            ],
+            "next": "step_3_dt"
+        },
+        {
+            "id": "step_3_dt",
+            "title": "What is your current status in the program?",
+            "fields": [
+                {
+                    "key": "current_program_status",
+                    "type": "single_select",
+                    "label": "Current Program Status",
+                    "required": true,
+                    "options": [
+                        {"value": "active", "label": "Currently active / approved"},
+                        {"value": "expired", "label": "Expired / lapsed"},
+                        {"value": "initial", "label": "First-time applicant"},
+                        {"value": "denied", "label": "Previously denied"},
+                        {"value": "not_sure", "label": "Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_4_dt"
+        },
+        {
+            "id": "step_4_dt",
+            "title": "When does your current status expire (or when did it expire)?",
+            "fields": [
+                {
+                    "key": "expiration_date",
+                    "type": "date",
+                    "label": "Expiration Date",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "expiration_date_unsure"
+                }
+            ],
+            "next": "step_5_dt"
+        },
+        {
+            "id": "step_5_dt",
+            "title": "Have you maintained continuous presence in the U.S.?",
+            "fields": [
+                {
+                    "key": "continuous_presence",
+                    "type": "single_select",
+                    "label": "Continuous Presence",
+                    "required": true,
+                    "options": [
+                        {"value": "yes", "label": "Yes, I have not left the U.S."},
+                        {"value": "brief_travel", "label": "I traveled briefly with advance parole"},
+                        {"value": "left_without_permission", "label": "I left without advance parole"},
+                        {"value": "not_sure", "label": "Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_6_dt"
+        },
+        {
+            "id": "step_6_dt",
+            "title": "Have you ever been arrested, cited, or charged with a crime?",
+            "fields": [
+                {
+                    "key": "criminal_history_status",
+                    "type": "single_select",
+                    "label": "Criminal History",
+                    "required": true,
+                    "options": [
+                        {"value": "no", "label": "No"},
+                        {"value": "arrests_only", "label": "Arrested but not convicted"},
+                        {"value": "misdemeanor", "label": "Misdemeanor conviction"},
+                        {"value": "felony", "label": "Felony conviction"},
+                        {"value": "prefer_not_say", "label": "Prefer not to say right now"}
+                    ]
+                }
+            ],
+            "next": "step_7_dt"
+        },
+        {
+            "id": "step_7_dt",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "program_type", "current_program_status",
+        "expiration_date", "contact_email"
+    ],
+    "scoring_hints": {
+        "renewal_deadline_critical": true
+    }
+}

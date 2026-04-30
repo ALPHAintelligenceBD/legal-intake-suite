@@ -1,0 +1,118 @@
+{
+    "id": "other_pi",
+    "name": "Other Personal Injury",
+    "practice_area": "personal_injury",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of case is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "auto_accident", "label": "Auto Accident"},
+                        {"value": "slip_and_fall", "label": "Slip & Fall"},
+                        {"value": "other_pi", "label": "Other Personal Injury"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "auto_accident": "__template:auto_accident:step_2a",
+                    "slip_and_fall": "__template:slip_and_fall:step_2b",
+                    "other_pi": "step_2c"
+                }
+            }
+        },
+        {
+            "id": "step_2c",
+            "title": "Briefly describe what happened",
+            "fields": [
+                {
+                    "key": "description",
+                    "type": "textarea",
+                    "label": "Brief Description (1-2 sentences)",
+                    "required": true
+                }
+            ],
+            "next": "step_3c"
+        },
+        {
+            "id": "step_3c",
+            "title": "When and where did this happen?",
+            "fields": [
+                {
+                    "key": "incident_date",
+                    "type": "date",
+                    "label": "Date",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "incident_date_unsure"
+                },
+                {
+                    "key": "incident_state",
+                    "type": "us_state_select",
+                    "label": "State",
+                    "required": true
+                },
+                {
+                    "key": "incident_city",
+                    "type": "text",
+                    "label": "City",
+                    "required": false
+                }
+            ],
+            "next": "step_4c"
+        },
+        {
+            "id": "step_4c",
+            "title": "Were you injured?",
+            "fields": [
+                {
+                    "key": "injury_status",
+                    "type": "single_select",
+                    "label": "Injury Status",
+                    "required": true,
+                    "options": [
+                        {"value": "yes", "label": "Yes"},
+                        {"value": "no", "label": "No"},
+                        {"value": "not_sure", "label": "Not sure yet"}
+                    ]
+                }
+            ],
+            "next": "step_5c"
+        },
+        {
+            "id": "step_5c",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "incident_state", "injury_status", "contact_email"
+    ],
+    "scoring_hints": {
+        "clear_liability_values": [],
+        "high_value_indicators": []
+    }
+}

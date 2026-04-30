@@ -1,0 +1,162 @@
+{
+    "id": "removal_defense",
+    "name": "Removal Defense",
+    "practice_area": "immigration",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of immigration matter is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "family_based", "label": "Family-Based Immigration"},
+                        {"value": "employment_based", "label": "Employment-Based Immigration"},
+                        {"value": "asylum_refugee", "label": "Asylum / Refugee"},
+                        {"value": "naturalization", "label": "Naturalization (Citizenship)"},
+                        {"value": "daca_tps", "label": "DACA / TPS"},
+                        {"value": "removal_defense", "label": "Removal Defense"},
+                        {"value": "other_immigration", "label": "Other Immigration Matter"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "family_based": "__template:family_based:step_2_fb",
+                    "employment_based": "__template:employment_based:step_2_eb",
+                    "asylum_refugee": "__template:asylum_refugee:step_2_ar",
+                    "naturalization": "__template:naturalization:step_2_nat",
+                    "daca_tps": "__template:daca_tps:step_2_dt",
+                    "removal_defense": "step_2_rd",
+                    "other_immigration": "__template:other_immigration:step_2_oi"
+                }
+            }
+        },
+        {
+            "id": "step_2_rd",
+            "title": "What is the status of your removal proceedings?",
+            "fields": [
+                {
+                    "key": "proceedings_status",
+                    "type": "single_select",
+                    "label": "Proceedings Status",
+                    "required": true,
+                    "options": [
+                        {"value": "nta_received", "label": "Received a Notice to Appear (NTA)"},
+                        {"value": "hearing_scheduled", "label": "Court hearing scheduled"},
+                        {"value": "in_absentia_order", "label": "Ordered removed in absentia (missed hearing)"},
+                        {"value": "appeal", "label": "Appealing a removal order"},
+                        {"value": "not_sure", "label": "Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_3_rd"
+        },
+        {
+            "id": "step_3_rd",
+            "title": "When is your next court hearing?",
+            "fields": [
+                {
+                    "key": "hearing_date",
+                    "type": "date",
+                    "label": "Next Hearing Date (if known)",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "hearing_date_unsure"
+                }
+            ],
+            "next": "step_4_rd"
+        },
+        {
+            "id": "step_4_rd",
+            "title": "Are you currently detained?",
+            "fields": [
+                {
+                    "key": "detention_status",
+                    "type": "single_select",
+                    "label": "Detention Status",
+                    "required": true,
+                    "options": [
+                        {"value": "not_detained", "label": "No, I am not detained"},
+                        {"value": "detained", "label": "Yes, I am currently detained"},
+                        {"value": "released_bond", "label": "Released on bond"},
+                        {"value": "released_supervision", "label": "Released under supervision (ankle monitor, check-ins)"}
+                    ]
+                }
+            ],
+            "next": "step_5_rd"
+        },
+        {
+            "id": "step_5_rd",
+            "title": "How long have you lived in the United States?",
+            "fields": [
+                {
+                    "key": "time_in_us",
+                    "type": "single_select",
+                    "label": "Time in the U.S.",
+                    "required": true,
+                    "options": [
+                        {"value": "under_1yr", "label": "Less than 1 year"},
+                        {"value": "1_to_5yr", "label": "1 to 5 years"},
+                        {"value": "5_to_10yr", "label": "5 to 10 years"},
+                        {"value": "over_10yr", "label": "More than 10 years"}
+                    ]
+                }
+            ],
+            "next": "step_6_rd"
+        },
+        {
+            "id": "step_6_rd",
+            "title": "Have you ever been arrested, cited, or charged with a crime?",
+            "fields": [
+                {
+                    "key": "criminal_history_status",
+                    "type": "single_select",
+                    "label": "Criminal History",
+                    "required": true,
+                    "options": [
+                        {"value": "no", "label": "No"},
+                        {"value": "arrests_only", "label": "Arrested but not convicted"},
+                        {"value": "misdemeanor", "label": "Misdemeanor conviction"},
+                        {"value": "felony", "label": "Felony conviction"},
+                        {"value": "prefer_not_say", "label": "Prefer not to say right now"}
+                    ]
+                }
+            ],
+            "next": "step_7_rd"
+        },
+        {
+            "id": "step_7_rd",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "proceedings_status", "detention_status",
+        "criminal_history_status", "contact_email"
+    ],
+    "scoring_hints": {
+        "cancellation_requires_10yr": true,
+        "detention_is_critical_escalation": true
+    }
+}

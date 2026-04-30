@@ -1,0 +1,18 @@
+# medical_visit_summary_style
+- Scenario ID: `PI-0002`
+- Source: https://www.cananlaw.com/case-results/
+- Source Locator: `text_index:63`
+- Source Excerpt: "Our client suffered a right and left femur fracture, a wrist fracture, a patella fracture, and a splenectomy after being involved in an automobile accident."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-01718
+  - police_report_number: PR-01718
+- Outcome Snapshot: $2,925,000 reported_result

@@ -1,0 +1,135 @@
+{
+    "id": "immigration_chat_pool",
+    "version": 1,
+    "questions": [
+        {
+            "id": "A",
+            "key": "situation_narrative",
+            "question_text": "Can you tell us more about your situation and what brings you to seek immigration help?",
+            "llm_polish_hint": "Rephrase naturally based on the case type. Be empathetic, culturally sensitive, and clear.",
+            "selection_rule": "ALWAYS",
+            "order_priority": 1,
+            "response_type": "free_text",
+            "extract_fields": ["situation_description", "urgency_indicator"]
+        },
+        {
+            "id": "B",
+            "key": "current_status_details",
+            "question_text": "Can you share more details about your current immigration status? For example, do you have any documents that are expiring soon?",
+            "selection_rule": "ALWAYS",
+            "order_priority": 2,
+            "response_type": "free_text",
+            "extract_fields": ["current_status", "status_expiration_date"]
+        },
+        {
+            "id": "C",
+            "key": "criminal_history",
+            "question_text": "Have you ever been arrested, cited, or charged with any crime in the U.S. or abroad?",
+            "selection_rule": "ALWAYS",
+            "order_priority": 3,
+            "response_type": "buttons",
+            "options": [
+                {"value": "no", "label": "No"},
+                {"value": "arrests_only", "label": "Arrested but not convicted"},
+                {"value": "misdemeanor", "label": "Misdemeanor conviction"},
+                {"value": "felony", "label": "Felony conviction"},
+                {"value": "prefer_not_say", "label": "Prefer not to say right now"}
+            ],
+            "skip_if_fields_present": ["criminal_history_status"],
+            "extract_fields": ["criminal_history_status"]
+        },
+        {
+            "id": "D",
+            "key": "prior_uscis_filings",
+            "question_text": "Have you previously filed any applications or petitions with USCIS? If so, what was the result?",
+            "selection_rule": "CONDITIONAL",
+            "order_priority": 4,
+            "response_type": "free_text",
+            "extract_fields": ["prior_filing_type", "prior_filing_result"]
+        },
+        {
+            "id": "E",
+            "key": "family_in_us",
+            "question_text": "Do you have any immediate family members who are U.S. Citizens or Lawful Permanent Residents?",
+            "selection_rule": {
+                "op": "or",
+                "conditions": [
+                    {"field": "case_type", "op": "eq", "value": "family_based"},
+                    {"field": "case_type", "op": "eq", "value": "removal_defense"},
+                    {"field": "case_type", "op": "eq", "value": "other_immigration"}
+                ]
+            },
+            "order_priority": 5,
+            "response_type": "free_text",
+            "extract_fields": ["usc_relatives", "lpr_relatives"]
+        },
+        {
+            "id": "F",
+            "key": "employment_sponsor",
+            "question_text": "Can you tell us about your employer and their willingness to sponsor your visa or petition?",
+            "selection_rule": {
+                "field": "case_type",
+                "op": "eq",
+                "value": "employment_based"
+            },
+            "skip_if_fields_present": ["employer_sponsorship"],
+            "order_priority": 6,
+            "response_type": "free_text",
+            "extract_fields": ["employer_name", "sponsorship_status"]
+        },
+        {
+            "id": "G",
+            "key": "documents_available",
+            "question_text": "Which of the following documents do you currently have available?",
+            "selection_rule": "ALWAYS",
+            "order_priority": 7,
+            "response_type": "checkboxes",
+            "options": [
+                {"value": "passport", "label": "Passport"},
+                {"value": "visa", "label": "Visa"},
+                {"value": "ead", "label": "Employment Authorization Document (EAD)"},
+                {"value": "green_card", "label": "Green Card"},
+                {"value": "birth_certificate", "label": "Birth Certificate"},
+                {"value": "marriage_certificate", "label": "Marriage Certificate"},
+                {"value": "i797", "label": "I-797 Receipt / Approval Notice"},
+                {"value": "court_notice", "label": "Court Notice (NTA)"},
+                {"value": "tax_returns", "label": "Tax Returns"},
+                {"value": "pay_stubs", "label": "Pay Stubs"},
+                {"value": "none", "label": "None of the above"}
+            ],
+            "extract_fields": ["available_documents"]
+        },
+        {
+            "id": "H",
+            "key": "preferred_language",
+            "question_text": "What language do you prefer to communicate in?",
+            "selection_rule": "ALWAYS",
+            "order_priority": 8,
+            "response_type": "buttons",
+            "options": [
+                {"value": "english", "label": "English"},
+                {"value": "spanish", "label": "Spanish"},
+                {"value": "chinese", "label": "Chinese (Mandarin)"},
+                {"value": "hindi", "label": "Hindi"},
+                {"value": "arabic", "label": "Arabic"},
+                {"value": "french", "label": "French"},
+                {"value": "other", "label": "Other"}
+            ],
+            "extract_fields": ["preferred_language"]
+        },
+        {
+            "id": "I",
+            "key": "open_narrative",
+            "question_text": "Is there anything else you'd like us to know about your immigration situation?",
+            "llm_polish_hint": "This is the final question. Rephrase warmly, acknowledging what they've shared so far.",
+            "selection_rule": "ALWAYS",
+            "order_priority": 99,
+            "response_type": "free_text",
+            "extract_fields": []
+        }
+    ],
+    "min_questions": 4,
+    "max_questions": 7,
+    "always_include": ["A", "B", "C", "G", "H", "I"],
+    "always_last": "I"
+}

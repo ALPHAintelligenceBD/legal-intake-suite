@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0099`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:132`
+- Source Excerpt: "A 40-year old-man was admitted to the emergency room of a local hospital after experiencing chest pains and heart problems. An x-ray was taken, but never read, and the father of two was left alone for the next 5 to 7 hours. During this time, he went into ca..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-31168
+  - police_report_number: PR-31168
+- Outcome Snapshot: $1,000,000 reported_result

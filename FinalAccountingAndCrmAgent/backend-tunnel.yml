@@ -1,0 +1,7 @@
+tunnel: fb625c52-ad2c-4176-8384-2dc9699884f6
+credentials-file: C:\Users\User\.cloudflared\fb625c52-ad2c-4176-8384-2dc9699884f6.json
+
+ingress:
+  - hostname: api.privacce.com
+    service: http://localhost:8000
+  - service: http_status:404

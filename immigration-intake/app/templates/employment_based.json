@@ -1,0 +1,159 @@
+{
+    "id": "employment_based",
+    "name": "Employment-Based Immigration",
+    "practice_area": "immigration",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of immigration matter is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "family_based", "label": "Family-Based Immigration"},
+                        {"value": "employment_based", "label": "Employment-Based Immigration"},
+                        {"value": "asylum_refugee", "label": "Asylum / Refugee"},
+                        {"value": "naturalization", "label": "Naturalization (Citizenship)"},
+                        {"value": "daca_tps", "label": "DACA / TPS"},
+                        {"value": "removal_defense", "label": "Removal Defense"},
+                        {"value": "other_immigration", "label": "Other Immigration Matter"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "family_based": "__template:family_based:step_2_fb",
+                    "employment_based": "step_2_eb",
+                    "asylum_refugee": "__template:asylum_refugee:step_2_ar",
+                    "naturalization": "__template:naturalization:step_2_nat",
+                    "daca_tps": "__template:daca_tps:step_2_dt",
+                    "removal_defense": "__template:removal_defense:step_2_rd",
+                    "other_immigration": "__template:other_immigration:step_2_oi"
+                }
+            }
+        },
+        {
+            "id": "step_2_eb",
+            "title": "What type of work visa or employment-based petition?",
+            "fields": [
+                {
+                    "key": "visa_type",
+                    "type": "single_select",
+                    "label": "Visa / Petition Type",
+                    "required": true,
+                    "options": [
+                        {"value": "h1b", "label": "H-1B (Specialty Occupation)"},
+                        {"value": "l1", "label": "L-1 (Intracompany Transfer)"},
+                        {"value": "eb1", "label": "EB-1 (Extraordinary Ability / Outstanding Researcher)"},
+                        {"value": "eb2", "label": "EB-2 (Advanced Degree / Exceptional Ability)"},
+                        {"value": "eb3", "label": "EB-3 (Skilled Workers / Professionals)"},
+                        {"value": "perm", "label": "PERM Labor Certification"},
+                        {"value": "o1", "label": "O-1 (Extraordinary Ability)"},
+                        {"value": "other", "label": "Other"}
+                    ]
+                }
+            ],
+            "next": "step_3_eb"
+        },
+        {
+            "id": "step_3_eb",
+            "title": "Do you have an employer sponsor?",
+            "fields": [
+                {
+                    "key": "employer_sponsorship",
+                    "type": "single_select",
+                    "label": "Employer Sponsorship Status",
+                    "required": true,
+                    "options": [
+                        {"value": "yes_current", "label": "Yes, my current employer is sponsoring"},
+                        {"value": "yes_new", "label": "Yes, a new employer will sponsor"},
+                        {"value": "self_petition", "label": "I am self-petitioning (e.g., EB-1A, NIW)"},
+                        {"value": "no", "label": "No sponsor yet"}
+                    ]
+                }
+            ],
+            "next": "step_4_eb"
+        },
+        {
+            "id": "step_4_eb",
+            "title": "What is your highest level of education?",
+            "fields": [
+                {
+                    "key": "education_level",
+                    "type": "single_select",
+                    "label": "Education Level",
+                    "required": true,
+                    "options": [
+                        {"value": "high_school", "label": "High School / GED"},
+                        {"value": "bachelors", "label": "Bachelor's Degree"},
+                        {"value": "masters", "label": "Master's Degree"},
+                        {"value": "doctorate", "label": "Doctorate / Ph.D."},
+                        {"value": "professional", "label": "Professional Degree (MD, JD, etc.)"}
+                    ]
+                }
+            ],
+            "next": "step_5_eb"
+        },
+        {
+            "id": "step_5_eb",
+            "title": "What is your country of birth?",
+            "fields": [
+                {
+                    "key": "country_of_birth",
+                    "type": "text",
+                    "label": "Country of Birth",
+                    "required": true
+                }
+            ],
+            "next": "step_6_eb"
+        },
+        {
+            "id": "step_6_eb",
+            "title": "Do you have a priority date?",
+            "fields": [
+                {
+                    "key": "priority_date",
+                    "type": "date",
+                    "label": "Priority Date (if known)",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "priority_date_unsure"
+                }
+            ],
+            "next": "step_7_eb"
+        },
+        {
+            "id": "step_7_eb",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "visa_type", "employer_sponsorship",
+        "education_level", "contact_email"
+    ],
+    "scoring_hints": {
+        "backlog_countries": ["india", "china"],
+        "self_petition_types": ["eb1", "o1"]
+    }
+}

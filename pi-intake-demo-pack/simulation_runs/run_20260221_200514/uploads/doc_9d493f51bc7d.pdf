@@ -1,0 +1,18 @@
+# followup_correspondence_style
+- Scenario ID: `PI-0077`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:392`
+- Source Excerpt: "Client entering restaurant slipped and fell on a puddle which occurred because of a leaking air conditioner. Our client injured her neck and required surgery. We ultimately reached a $1,000,000 settlement prior to trial."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: slip_and_fall
+  - treatment_type: surgery
+  - liability_indicator: unknown
+  - claim_number: CLM-11515
+  - police_report_number: PR-11515
+- Outcome Snapshot: $1,000,000 settlement

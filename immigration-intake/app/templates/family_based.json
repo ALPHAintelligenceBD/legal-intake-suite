@@ -1,0 +1,160 @@
+{
+    "id": "family_based",
+    "name": "Family-Based Immigration",
+    "practice_area": "immigration",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of immigration matter is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "family_based", "label": "Family-Based Immigration"},
+                        {"value": "employment_based", "label": "Employment-Based Immigration"},
+                        {"value": "asylum_refugee", "label": "Asylum / Refugee"},
+                        {"value": "naturalization", "label": "Naturalization (Citizenship)"},
+                        {"value": "daca_tps", "label": "DACA / TPS"},
+                        {"value": "removal_defense", "label": "Removal Defense"},
+                        {"value": "other_immigration", "label": "Other Immigration Matter"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "family_based": "step_2_fb",
+                    "employment_based": "__template:employment_based:step_2_eb",
+                    "asylum_refugee": "__template:asylum_refugee:step_2_ar",
+                    "naturalization": "__template:naturalization:step_2_nat",
+                    "daca_tps": "__template:daca_tps:step_2_dt",
+                    "removal_defense": "__template:removal_defense:step_2_rd",
+                    "other_immigration": "__template:other_immigration:step_2_oi"
+                }
+            }
+        },
+        {
+            "id": "step_2_fb",
+            "title": "Who is the petitioner (the person filing)?",
+            "fields": [
+                {
+                    "key": "petitioner_status",
+                    "type": "single_select",
+                    "label": "Petitioner's Immigration Status",
+                    "required": true,
+                    "options": [
+                        {"value": "usc", "label": "U.S. Citizen"},
+                        {"value": "lpr", "label": "Lawful Permanent Resident (Green Card Holder)"}
+                    ]
+                }
+            ],
+            "next": "step_3_fb"
+        },
+        {
+            "id": "step_3_fb",
+            "title": "What is the relationship between the petitioner and beneficiary?",
+            "fields": [
+                {
+                    "key": "relationship_type",
+                    "type": "single_select",
+                    "label": "Relationship",
+                    "required": true,
+                    "options": [
+                        {"value": "spouse", "label": "Spouse"},
+                        {"value": "child_under_21", "label": "Unmarried child under 21"},
+                        {"value": "child_over_21", "label": "Unmarried child 21 or older"},
+                        {"value": "married_child", "label": "Married child (any age)"},
+                        {"value": "parent", "label": "Parent"},
+                        {"value": "sibling", "label": "Brother or Sister"}
+                    ]
+                }
+            ],
+            "next": "step_4_fb"
+        },
+        {
+            "id": "step_4_fb",
+            "title": "Where is the beneficiary currently?",
+            "fields": [
+                {
+                    "key": "beneficiary_status",
+                    "type": "single_select",
+                    "label": "Beneficiary's Current Status",
+                    "required": true,
+                    "options": [
+                        {"value": "in_us_valid_visa", "label": "In the U.S. with a valid visa"},
+                        {"value": "in_us_overstay", "label": "In the U.S. but visa has expired"},
+                        {"value": "in_us_no_status", "label": "In the U.S. without legal status"},
+                        {"value": "abroad", "label": "Outside the U.S."}
+                    ]
+                }
+            ],
+            "next": "step_5_fb"
+        },
+        {
+            "id": "step_5_fb",
+            "title": "How did the beneficiary enter the U.S.?",
+            "fields": [
+                {
+                    "key": "entry_method",
+                    "type": "single_select",
+                    "label": "Entry Method",
+                    "required": true,
+                    "options": [
+                        {"value": "visa", "label": "With a valid visa / inspection at port of entry"},
+                        {"value": "parole", "label": "Paroled into the U.S."},
+                        {"value": "ewi", "label": "Entered without inspection (crossed border)"},
+                        {"value": "not_applicable", "label": "Not applicable (beneficiary is abroad)"}
+                    ]
+                }
+            ],
+            "next": "step_6_fb"
+        },
+        {
+            "id": "step_6_fb",
+            "title": "If filing for a spouse, when did you marry?",
+            "fields": [
+                {
+                    "key": "marriage_date",
+                    "type": "date",
+                    "label": "Marriage Date",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "marriage_date_unsure"
+                }
+            ],
+            "next": "step_7_fb"
+        },
+        {
+            "id": "step_7_fb",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "petitioner_status", "relationship_type",
+        "beneficiary_status", "contact_email"
+    ],
+    "scoring_hints": {
+        "immediate_relative_relationships": ["spouse", "child_under_21", "parent"],
+        "waiver_needed_statuses": ["in_us_no_status"]
+    }
+}

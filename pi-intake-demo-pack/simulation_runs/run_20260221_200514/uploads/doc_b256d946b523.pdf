@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0040`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:186`
+- Source Excerpt: "While on duty, our client was involved in a motor vehicle accident on the tarmac of MIA. All medical expenses..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: doctor
+  - liability_indicator: unknown
+  - claim_number: CLM-15850
+  - police_report_number: PR-15850
+- Outcome Snapshot: $150,000 reported_result

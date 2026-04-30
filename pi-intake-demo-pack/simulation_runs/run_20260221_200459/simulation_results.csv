@@ -1,0 +1,11 @@
+scenario_id,case_type,status,error_stage,error_detail,lead_id,form_steps_submitted,chat_messages_sent,uploads_attempted,uploads_succeeded,score_total,score_bucket,escalation_count,recommended_next_action,expected_priority,expected_bucket,derived_priority
+PI-0001,other_pi,ok,,,lead_2e2123dd1e4c,5,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard
+PI-0002,other_pi,ok,,,lead_8c5b08b3b64e,5,5,2,2,45,borderline,0,Follow up for missing info,immediate,qualified,standard
+PI-0003,auto_accident,ok,,,lead_fc2b5ba5a282,7,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard
+PI-0004,other_pi,ok,,,lead_42c6dccb9bab,5,5,2,2,45,borderline,0,Follow up for missing info,immediate,qualified,standard
+PI-0005,other_pi,ok,,,lead_bcd50e149b28,5,5,2,2,45,borderline,0,Follow up for missing info,24h,qualified,standard
+PI-0006,other_pi,ok,,,lead_6fd1687d76af,5,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard
+PI-0007,other_pi,ok,,,lead_14190514bb29,5,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard
+PI-0008,other_pi,ok,,,lead_5ac621042bac,5,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard
+PI-0009,other_pi,ok,,,lead_da567be83511,5,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard
+PI-0010,other_pi,ok,,,lead_8b47de27a95c,5,5,0,0,45,borderline,0,Follow up for missing info,low,reject,standard

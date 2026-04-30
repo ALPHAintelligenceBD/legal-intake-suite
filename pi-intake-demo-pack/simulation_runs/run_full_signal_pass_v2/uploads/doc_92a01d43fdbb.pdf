@@ -1,0 +1,18 @@
+# followup_correspondence_style
+- Scenario ID: `PI-0053`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:247`
+- Source Excerpt: "$4.5+ million dollar settlement. Claimant was injured while working at a construction site when he fell down an elevator shaft. Unfortunately, he suffered spinal injuries that rendered him a paraplegic. The WC case was handled by Mr. Angione for several yea..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-85935
+  - police_report_number: PR-85935
+- Outcome Snapshot: $4.5 settlement

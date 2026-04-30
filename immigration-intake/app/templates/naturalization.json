@@ -1,0 +1,140 @@
+{
+    "id": "naturalization",
+    "name": "Naturalization (Citizenship)",
+    "practice_area": "immigration",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of immigration matter is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "family_based", "label": "Family-Based Immigration"},
+                        {"value": "employment_based", "label": "Employment-Based Immigration"},
+                        {"value": "asylum_refugee", "label": "Asylum / Refugee"},
+                        {"value": "naturalization", "label": "Naturalization (Citizenship)"},
+                        {"value": "daca_tps", "label": "DACA / TPS"},
+                        {"value": "removal_defense", "label": "Removal Defense"},
+                        {"value": "other_immigration", "label": "Other Immigration Matter"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "family_based": "__template:family_based:step_2_fb",
+                    "employment_based": "__template:employment_based:step_2_eb",
+                    "asylum_refugee": "__template:asylum_refugee:step_2_ar",
+                    "naturalization": "step_2_nat",
+                    "daca_tps": "__template:daca_tps:step_2_dt",
+                    "removal_defense": "__template:removal_defense:step_2_rd",
+                    "other_immigration": "__template:other_immigration:step_2_oi"
+                }
+            }
+        },
+        {
+            "id": "step_2_nat",
+            "title": "When did you become a Lawful Permanent Resident?",
+            "fields": [
+                {
+                    "key": "lpr_since_date",
+                    "type": "date",
+                    "label": "Green Card Date (approximate is OK)",
+                    "required": true,
+                    "allow_unsure": true,
+                    "unsure_key": "lpr_since_date_unsure"
+                }
+            ],
+            "next": "step_3_nat"
+        },
+        {
+            "id": "step_3_nat",
+            "title": "Are you married to a U.S. Citizen?",
+            "fields": [
+                {
+                    "key": "married_to_usc",
+                    "type": "single_select",
+                    "label": "Married to U.S. Citizen?",
+                    "required": true,
+                    "options": [
+                        {"value": "yes", "label": "Yes"},
+                        {"value": "no", "label": "No"}
+                    ]
+                }
+            ],
+            "next": "step_4_nat"
+        },
+        {
+            "id": "step_4_nat",
+            "title": "Have you maintained continuous residence in the U.S.?",
+            "fields": [
+                {
+                    "key": "continuous_residence",
+                    "type": "single_select",
+                    "label": "Continuous Residence",
+                    "required": true,
+                    "options": [
+                        {"value": "yes", "label": "Yes, I have lived in the U.S. continuously"},
+                        {"value": "trips_under_6mo", "label": "Yes, but I took trips abroad (under 6 months each)"},
+                        {"value": "trip_over_6mo", "label": "I was outside the U.S. for more than 6 months at once"},
+                        {"value": "not_sure", "label": "Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_5_nat"
+        },
+        {
+            "id": "step_5_nat",
+            "title": "Have you ever been arrested, cited, or charged with a crime?",
+            "fields": [
+                {
+                    "key": "criminal_history_status",
+                    "type": "single_select",
+                    "label": "Criminal History",
+                    "required": true,
+                    "options": [
+                        {"value": "no", "label": "No"},
+                        {"value": "arrests_only", "label": "Arrested but not convicted"},
+                        {"value": "misdemeanor", "label": "Misdemeanor conviction"},
+                        {"value": "felony", "label": "Felony conviction"},
+                        {"value": "prefer_not_say", "label": "Prefer not to say right now"}
+                    ]
+                }
+            ],
+            "next": "step_6_nat"
+        },
+        {
+            "id": "step_6_nat",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "lpr_since_date", "married_to_usc",
+        "criminal_history_status", "contact_email"
+    ],
+    "scoring_hints": {
+        "three_year_track": "married_to_usc == yes",
+        "five_year_track": "married_to_usc == no"
+    }
+}

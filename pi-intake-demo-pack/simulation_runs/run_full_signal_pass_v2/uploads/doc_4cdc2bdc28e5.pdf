@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0098`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:125`
+- Source Excerpt: "A nine-year-old boy was playing at a friend’s house when his friend found his father’s .357 magnum gun. While the boys were playing with the gun, the friend accidentally shot the other boy in the head, killing him. The settlement was in excess of one millio..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-74232
+  - police_report_number: PR-74232
+- Outcome Snapshot: $1,000,000 settlement

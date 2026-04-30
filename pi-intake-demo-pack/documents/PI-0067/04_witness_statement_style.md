@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0067`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:320`
+- Source Excerpt: "Client who was working as a mechanic, suffered an on the job accident while moving heavy parts on the back..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-92905
+  - police_report_number: PR-92905
+- Outcome Snapshot: $162,500 reported_result

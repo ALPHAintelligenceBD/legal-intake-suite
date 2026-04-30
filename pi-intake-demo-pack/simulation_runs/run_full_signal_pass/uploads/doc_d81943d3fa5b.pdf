@@ -1,0 +1,18 @@
+# incident_report_style
+- Scenario ID: `PI-0090`
+- Source: https://www.usalaw.com/results/
+- Source Locator: `text_index:91`
+- Source Excerpt: "A medical doctor and mother of two bled to death following a laparoscopic appendectomy. Her husband, also a medical doctor, filed a suit against the surgeon and the hospital for his wife’s wrongful death."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-52222
+  - police_report_number: PR-52222
+- Outcome Snapshot: $8,250,000 reported_result

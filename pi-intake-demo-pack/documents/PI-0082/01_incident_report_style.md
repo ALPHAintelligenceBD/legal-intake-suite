@@ -1,0 +1,18 @@
+# incident_report_style
+- Scenario ID: `PI-0082`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:405`
+- Source Excerpt: "Client was murdered during an attempted robbery. While the perpetrators were not caught our litigation attorneys filed a lawsuit on..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-04409
+  - police_report_number: PR-04409
+- Outcome Snapshot: $361,000 settlement

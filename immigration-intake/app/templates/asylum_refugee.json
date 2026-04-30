@@ -1,0 +1,157 @@
+{
+    "id": "asylum_refugee",
+    "name": "Asylum / Refugee",
+    "practice_area": "immigration",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of immigration matter is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "family_based", "label": "Family-Based Immigration"},
+                        {"value": "employment_based", "label": "Employment-Based Immigration"},
+                        {"value": "asylum_refugee", "label": "Asylum / Refugee"},
+                        {"value": "naturalization", "label": "Naturalization (Citizenship)"},
+                        {"value": "daca_tps", "label": "DACA / TPS"},
+                        {"value": "removal_defense", "label": "Removal Defense"},
+                        {"value": "other_immigration", "label": "Other Immigration Matter"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "family_based": "__template:family_based:step_2_fb",
+                    "employment_based": "__template:employment_based:step_2_eb",
+                    "asylum_refugee": "step_2_ar",
+                    "naturalization": "__template:naturalization:step_2_nat",
+                    "daca_tps": "__template:daca_tps:step_2_dt",
+                    "removal_defense": "__template:removal_defense:step_2_rd",
+                    "other_immigration": "__template:other_immigration:step_2_oi"
+                }
+            }
+        },
+        {
+            "id": "step_2_ar",
+            "title": "When did you last enter the United States?",
+            "fields": [
+                {
+                    "key": "entry_date",
+                    "type": "date",
+                    "label": "Date of Last U.S. Entry",
+                    "required": true,
+                    "allow_unsure": true,
+                    "unsure_key": "entry_date_unsure"
+                }
+            ],
+            "next": "step_3_ar"
+        },
+        {
+            "id": "step_3_ar",
+            "title": "How did you enter the United States?",
+            "fields": [
+                {
+                    "key": "entry_method",
+                    "type": "single_select",
+                    "label": "Entry Method",
+                    "required": true,
+                    "options": [
+                        {"value": "visa", "label": "With a valid visa"},
+                        {"value": "parole", "label": "Paroled into the U.S."},
+                        {"value": "ewi", "label": "Entered without inspection (crossed border)"},
+                        {"value": "other", "label": "Other / Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_4_ar"
+        },
+        {
+            "id": "step_4_ar",
+            "title": "What country are you from?",
+            "fields": [
+                {
+                    "key": "country_of_origin",
+                    "type": "text",
+                    "label": "Country of Origin / Nationality",
+                    "required": true
+                }
+            ],
+            "next": "step_5_ar"
+        },
+        {
+            "id": "step_5_ar",
+            "title": "What is the basis for your fear of persecution?",
+            "fields": [
+                {
+                    "key": "persecution_basis",
+                    "type": "single_select",
+                    "label": "Protected Ground",
+                    "required": true,
+                    "options": [
+                        {"value": "race", "label": "Race"},
+                        {"value": "religion", "label": "Religion"},
+                        {"value": "nationality", "label": "Nationality"},
+                        {"value": "political_opinion", "label": "Political Opinion"},
+                        {"value": "particular_social_group", "label": "Particular Social Group (gender, LGBTQ+, family, etc.)"},
+                        {"value": "multiple", "label": "Multiple grounds"},
+                        {"value": "not_sure", "label": "Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_6_ar"
+        },
+        {
+            "id": "step_6_ar",
+            "title": "Have you previously filed for asylum?",
+            "fields": [
+                {
+                    "key": "prior_asylum_filing",
+                    "type": "single_select",
+                    "label": "Prior Asylum Filing",
+                    "required": true,
+                    "options": [
+                        {"value": "no", "label": "No, this is my first time"},
+                        {"value": "yes_pending", "label": "Yes, and it is still pending"},
+                        {"value": "yes_denied", "label": "Yes, and it was denied"},
+                        {"value": "yes_withdrawn", "label": "Yes, but I withdrew it"}
+                    ]
+                }
+            ],
+            "next": "step_7_ar"
+        },
+        {
+            "id": "step_7_ar",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "entry_date", "country_of_origin",
+        "persecution_basis", "contact_email"
+    ],
+    "scoring_hints": {
+        "one_year_bar_critical": true,
+        "high_grant_countries": ["venezuela", "china", "ethiopia", "eritrea", "myanmar"]
+    }
+}

@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0039`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:180`
+- Source Excerpt: "Husband and wife were passengers in a car that caused an accident. The husband suffered spinal injuries including multiple levels..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-88259
+  - police_report_number: PR-88259
+- Outcome Snapshot: $150,000 reported_result

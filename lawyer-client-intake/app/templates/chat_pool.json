@@ -1,0 +1,114 @@
+{
+    "id": "pi_chat_pool",
+    "version": 1,
+    "questions": [
+        {
+            "id": "A",
+            "key": "fault_narrative",
+            "question_text": "Can you describe what happened and who was at fault?",
+            "llm_polish_hint": "Rephrase naturally based on the case type. Be empathetic but direct.",
+            "selection_rule": "ALWAYS",
+            "order_priority": 1,
+            "response_type": "free_text",
+            "extract_fields": ["fault_description", "liability_indicator"]
+        },
+        {
+            "id": "B",
+            "key": "police_report",
+            "question_text": "Was a police report filed?",
+            "selection_rule": "ALWAYS",
+            "order_priority": 2,
+            "response_type": "buttons",
+            "options": [
+                {"value": "yes_with_number", "label": "Yes, I have the report number"},
+                {"value": "yes_no_number", "label": "Yes, but I don't have the number"},
+                {"value": "no", "label": "No"},
+                {"value": "not_sure", "label": "Not sure"}
+            ],
+            "sub_fields": [
+                {
+                    "key": "police_report_number",
+                    "type": "text",
+                    "label": "Report Number",
+                    "show_if": {"field": "police_report", "op": "eq", "value": "yes_with_number"}
+                }
+            ],
+            "extract_fields": ["police_report_status", "police_report_number"]
+        },
+        {
+            "id": "C",
+            "key": "other_driver_insurance_detail",
+            "question_text": "Do you have information about the other driver's insurance?",
+            "selection_rule": {
+                "op": "and",
+                "conditions": [
+                    {"field": "accident_type", "op": "neq", "value": "hit_and_run"},
+                    {"field": "other_insurance_status", "op": "not_in", "value": ["no_uninsured", "dont_know"]}
+                ]
+            },
+            "skip_if_fields_present": ["other_insurer_name", "other_claim_number"],
+            "order_priority": 3,
+            "response_type": "free_text",
+            "extract_fields": ["other_insurer_name", "other_claim_number"]
+        },
+        {
+            "id": "D",
+            "key": "own_insurance_um",
+            "question_text": "Do you have your own auto insurance? Do you know if you have uninsured/underinsured motorist coverage?",
+            "selection_rule": {
+                "op": "or",
+                "conditions": [
+                    {"field": "accident_type", "op": "eq", "value": "hit_and_run"},
+                    {"field": "other_insurance_status", "op": "in", "value": ["no_uninsured", "dont_know"]}
+                ]
+            },
+            "order_priority": 4,
+            "response_type": "free_text",
+            "extract_fields": ["own_insurance_carrier", "um_coverage"]
+        },
+        {
+            "id": "E",
+            "key": "prior_attorney",
+            "question_text": "Have you spoken with or hired another attorney about this case?",
+            "selection_rule": "ALWAYS",
+            "order_priority": 5,
+            "response_type": "buttons",
+            "options": [
+                {"value": "no", "label": "No"},
+                {"value": "consulted_not_hired", "label": "Consulted but didn't hire"},
+                {"value": "currently_represented", "label": "Currently represented"}
+            ],
+            "extract_fields": ["prior_attorney_status"]
+        },
+        {
+            "id": "F",
+            "key": "documents_available",
+            "question_text": "Which of the following documents do you have available?",
+            "selection_rule": "CONDITIONAL",
+            "order_priority": 6,
+            "response_type": "checkboxes",
+            "options": [
+                {"value": "police_report", "label": "Police report"},
+                {"value": "photos", "label": "Photos of the scene/injuries"},
+                {"value": "medical_records", "label": "Medical records"},
+                {"value": "insurance_docs", "label": "Insurance documents"},
+                {"value": "none", "label": "None of the above"}
+            ],
+            "extract_fields": ["available_documents"]
+        },
+        {
+            "id": "G",
+            "key": "open_narrative",
+            "question_text": "Is there anything else you'd like us to know about your case?",
+            "llm_polish_hint": "This is the final question. Rephrase warmly, acknowledging what they've shared so far.",
+            "selection_rule": "ALWAYS",
+            "order_priority": 99,
+            "response_type": "free_text",
+            "extract_fields": []
+        }
+    ],
+    "min_questions": 3,
+    "max_questions": 5,
+    "always_include": ["A", "B", "E", "G"],
+    "always_last": "G"
+}

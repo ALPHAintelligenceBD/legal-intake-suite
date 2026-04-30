@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0084`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:411`
+- Source Excerpt: "Client’s leg was pinned against a pole during an auto accident. While the auto insurance only carried a total of..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: no_treatment_yet
+  - liability_indicator: unknown
+  - claim_number: CLM-83806
+  - police_report_number: PR-83806
+- Outcome Snapshot: $305,000 reported_result

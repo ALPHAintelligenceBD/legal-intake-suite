@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacce Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <p class="eyebrow">Operations Console</p>
+                <h1>Attorney Command Center</h1>
+            </div>
+            <div class="top-actions">
+                <a href="/" class="btn btn-ghost">Open Intake</a>
+            </div>
+        </header>
+
+        <main class="dashboard-layout">
+            <section class="card toolbar">
+                <label class="field">
+                    <span class="field-label">Firm Slug</span>
+                    <input id="firmSlug" type="text" value="test-firm">
+                </label>
+                <label class="field">
+                    <span class="field-label">Status</span>
+                    <select id="statusFilter">
+                        <option value="">All</option>
+                        <option value="form_phase">Form</option>
+                        <option value="chat_phase">Chat</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span class="field-label">Bucket</span>
+                    <select id="bucketFilter">
+                        <option value="">All</option>
+                        <option value="qualified">Qualified</option>
+                        <option value="borderline">Borderline</option>
+                        <option value="reject">Reject</option>
+                    </select>
+                </label>
+                <div class="field">
+                    <span class="field-label">Actions</span>
+                    <div style="display:flex;gap:8px;">
+                        <button id="refreshBtn" class="btn btn-primary" type="button">Refresh</button>
+                        <button id="settingsBtn" class="btn btn-subtle" type="button">Settings</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="kpi-strip" id="kpiStrip">
+                <article class="kpi-card"><p class="kpi-title">Total Leads</p><p class="kpi-value mono" data-kpi="total">0</p></article>
+                <article class="kpi-card"><p class="kpi-title">Qualified %</p><p class="kpi-value mono" data-kpi="qualified_pct">0%</p></article>
+                <article class="kpi-card"><p class="kpi-title">Borderline Queue</p><p class="kpi-value mono" data-kpi="borderline">0</p></article>
+                <article class="kpi-card"><p class="kpi-title">Urgent Escalations</p><p class="kpi-value mono" data-kpi="escalations">0</p></article>
+            </section>
+
+            <section class="dashboard-grid">
+                <section class="card">
+                    <div class="table-shell">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-sort="lead_id">Lead</th>
+                                    <th data-sort="case_type">Case</th>
+                                    <th data-sort="status">Status</th>
+                                    <th data-sort="score_total">Score</th>
+                                    <th data-sort="score_bucket">Bucket</th>
+                                    <th data-sort="urgency_level">Urgency</th>
+                                    <th data-sort="created_at">Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card" id="detailPane">
+                    <h2>Lead Detail</h2>
+                    <p class="helper">Select a lead from the table.</p>
+                    <div id="detailBody"></div>
+                </section>
+            </section>
+
+            <section class="card settings-panel hidden" id="settingsPane">
+                <h2>Firm Settings</h2>
+                <form id="settingsForm" class="stack-form">
+                    <div class="settings-grid">
+                        <label class="field">
+                            <span class="field-label">Scheduling Link</span>
+                            <input id="cfgSchedulingLink" type="url">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Notification Emails (comma-separated)</span>
+                            <input id="cfgEmails" type="text">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Qualified Threshold</span>
+                            <input id="cfgQualified" type="number" min="0" max="100">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Borderline Threshold</span>
+                            <input id="cfgBorderline" type="number" min="0" max="100">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Follow-up Max Emails</span>
+                            <input id="cfgMaxEmails" type="number" min="0" max="10">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Follow-up Cadence (days, comma-separated)</span>
+                            <input id="cfgCadence" type="text">
+                        </label>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Active Escalation Categories</span>
+                        <div class="toggle-row" id="escalationToggles"></div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn btn-primary" type="submit">Save Settings</button>
+                        <button class="btn btn-ghost" id="closeSettingsBtn" type="button">Close</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="status-banner hidden" id="statusBanner"></section>
+        </main>
+    </div>
+    <script src="/static/dashboard.js" defer></script>
+</body>
+</html>

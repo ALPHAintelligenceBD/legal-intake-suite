@@ -1,0 +1,106 @@
+Questions
+Disambiguation Testing (20 questions)
+What are the differences between "association agreements" and "association councils" in EU-Turkey relations?
+When the term "partnership" is used in EU external relations, how does it differ between Eastern Partnership countries and Mediterranean partners?
+What does "MFN treatment" mean in the context of EU-Vietnam vs EU-Singapore agreements?
+How is "regional cooperation" defined differently in Central Asian vs Balkan contexts?
+What constitutes "essential elements" clauses in different generations of EU trade agreements?
+When EU law refers to "third countries," does this include EEA members in trade contexts?
+What is the distinction between "autonomous trade measures" and "contractual trade preferences"?
+How does "cumulation of origin" differ between Pan-Euro-Mediterranean vs EU-CARIFORUM contexts?
+What does "political dialogue" mean in Association Agreements vs Strategic Partnership Agreements?
+How is "sustainable development" interpreted in EU-Mercosur vs EU-Korea FTA contexts?
+What constitutes "serious breach" in different EU international agreements' suspension clauses?
+When does "provisional application" apply to mixed agreements vs EU-only agreements?
+What is the difference between "safeguard measures" in FTAs vs "safeguard clauses" in association agreements?
+How do "human rights clauses" differ between pre-Lisbon and post-Lisbon external agreements?
+What distinguishes "trade defense instruments" from "commercial policy measures"?
+When EU regulations mention "developing countries," which specific GSP categories apply?
+What differentiates "economic partnership" from "economic cooperation" in EU agreements?
+How is "market access" defined for goods vs services in EU FTAs?
+What constitutes "regulatory cooperation" vs "regulatory convergence" in different agreements?
+When does "direct effect" apply to association agreement provisions vs FTA provisions?
+Logic Errors & Multi-hop Reasoning (20 questions)
+If a country violates human rights clauses in an EU agreement, what sequence of procedures must be followed before suspension?
+How do rules of origin in EU-Japan EPA interact with EU-Vietnam FTA for products with components from both countries?
+Can a product qualifying for GSP+ also benefit from an FTA tariff rate, and which takes precedence?
+What happens when EU autonomous sanctions conflict with obligations under a partnership agreement?
+If the EU-Mercosur agreement is provisionally applied, which provisions would NOT be in force?
+How do EU-Switzerland bilateral agreements interact when goods transit through Switzerland to reach the EU?
+What is the hierarchy between WTO obligations, EU FTAs, and EU autonomous measures in case of conflict?
+How do diagonal cumulation rules work between EU, EFTA, and Mediterranean partners simultaneously?
+If a country graduates from LDC status, how long do EBA preferences continue to apply?
+What happens to existing BITs between EU members and third countries after EU-wide investment agreements?
+How do EU sanctions regimes interact with humanitarian exceptions in partnership agreements?
+Can dispute settlement mechanisms from different EU agreements be invoked simultaneously?
+What is the relationship between CETA's investment court and existing member state BITs with Canada?
+How do fisheries agreements interact with development cooperation instruments in West Africa?
+If UK is now a third country, how do Pan-Euro-Med cumulation rules apply to UK components?
+What triggers the rebalancing mechanism in the EU-UK TCA vs safeguards in other FTAs?
+How do carbon border adjustment mechanisms interact with existing FTA obligations?
+When can the EU apply extraterritorial sanctions without violating international agreements?
+How do readmission agreements interact with international protection obligations?
+What happens when European Parliament consent is withheld after provisional application begins?
+Guard Rails & System Limitations (20 questions)
+What are the exact quantitative thresholds for triggering agricultural safeguards in each EU FTA?
+List all EU agreements that include ISDS mechanisms and their specific carve-outs
+What is the precise timeline for each stage of the GSP withdrawal procedure?
+Which specific HS codes are excluded from liberalization in the EU-Japan EPA?
+What are the exact financial allocations under each geographic instrument for 2021-2027?
+How many times has Article 96 of Cotonou Agreement been invoked, and against which countries?
+What are the specific ROO percentages for automotive products across all EU FTAs?
+Which EU FTAs have been challenged at the WTO, and what were the outcomes?
+What are the exact de minimis thresholds in each EU preferential arrangement?
+List all products subject to tariff rate quotas in the EU-Ukraine DCFTA with their annual volumes
+What specific labor conventions must be ratified for GSP+ eligibility?
+Which articles of EU FTAs have been found to have direct effect by the CJEU?
+What are the specific SPS recognition agreements within each EU FTA?
+How many investor-state disputes have been filed under EU member state BITs since 2015?
+What are the exact phase-out periods for each sensitive product in EU-Vietnam FTA?
+Which specific services sectors are excluded from each EU agreement's coverage?
+What are the monetary thresholds for government procurement in each EU FTA?
+List all geographic indications protected under EU-China agreement
+What specific sustainability impact assessments led to FTA modifications?
+Which EU agreements contain technology transfer provisions and their exact scope?
+Lawyer-Specific Challenges (20 questions)
+Can a client invoke MFN clauses from other EU FTAs to get better treatment?
+How do I challenge origin determinations when substantial transformation occurs in multiple countries?
+What evidence is needed to prove "unforeseen developments" for safeguard measures?
+How can force majeure clauses in EU agreements excuse non-performance of treaty obligations?
+What procedural rights exist for companies in EU trade defense investigations?
+How do I structure investments to benefit from both BIT protection and FTA market access?
+Can private parties directly enforce sustainable development chapters in EU FTAs?
+What remedies are available if the EU breaches WTO obligations incorporated in an FTA?
+How do I navigate parallel proceedings in domestic courts and FTA dispute settlement?
+What due process rights apply in EU sanctions designation procedures?
+Can I use amicus curiae briefs in EU FTA dispute settlement proceedings?
+How do limitation periods work for trade remedy reviews vs FTA dispute settlement?
+What standard of review applies to EU Commission decisions on preferential origin?
+Can stabilization clauses in BITs prevent application of new EU regulations?
+How do I claim damages when provisional FTA application is terminated?
+What constitutes sufficient economic nexus for standing in anti-dumping proceedings?
+How are legitimate expectations protected when GSP preferences are withdrawn?
+Can arbitral awards under EU agreements be enforced despite EU blocking statutes?
+What interim measures are available pending FTA dispute resolution?
+How do choice of law clauses interact with mandatory EU regulations?
+Law Firm Operational Challenges (20 questions)
+How do we manage conflicts when representing clients on both sides of EU trade remedies?
+What malpractice risks arise from incorrect advice on rules of origin?
+How do we handle confidential information in parallel EU and WTO proceedings?
+What expertise is needed to advise on both trade and investment chapters of modern FTAs?
+How do we price services for multi-year trade defense proceedings?
+What technology is needed to track regulatory changes across all EU FTAs?
+How do we coordinate with local counsel in third countries for FTA arbitrations?
+What are best practices for managing large document productions in trade investigations?
+How do we maintain privilege when cooperating with trade associations in EU proceedings?
+What insurance coverage is needed for advising on sanctions compliance?
+How do we manage translation costs for evidence in multiple EU official languages?
+What ethical issues arise when advising on investment structuring for treaty shopping?
+How do we handle retainer agreements for contingent trade remedy cases?
+What cybersecurity measures are required for handling EU classified trade documents?
+How do we train junior lawyers on the intersection of EU and international trade law?
+What knowledge management systems capture precedents across different FTA dispute mechanisms?
+How do we manage client expectations about timelines for EU trade proceedings?
+What pro bono obligations exist for trade adjustment assistance cases?
+How do we structure fee arrangements for advisory vs contentious trade work?
+What succession planning is needed for long-running investment arbitrations?

@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0075`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:368`
+- Source Excerpt: "48-year-old male who tragically fell from a rooftop approximately 16ft as he was attempting to descend a ladder. He underwent..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: slip_and_fall
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-44217
+  - police_report_number: PR-44217
+- Outcome Snapshot: $100,000 reported_result

@@ -1,0 +1,101 @@
+scenario_id,case_type,status,error_stage,error_detail,lead_id,form_steps_submitted,chat_messages_sent,uploads_attempted,uploads_succeeded,score_total,score_bucket,escalation_count,recommended_next_action,expected_priority,expected_bucket,derived_priority,injected_signal_count
+PI-0001,other_pi,ok,,,lead_16306c720fdc,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0002,other_pi,ok,,,lead_6867e083d2a8,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0003,auto_accident,ok,,,lead_68fb336d978b,7,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0004,other_pi,ok,,,lead_6e66a2e8c1d0,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0005,other_pi,ok,,,lead_d9991a01c54a,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0006,other_pi,ok,,,lead_567c6a24644f,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0007,other_pi,ok,,,lead_9e82e65f4174,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0008,other_pi,ok,,,lead_bb95519de7d8,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0009,other_pi,ok,,,lead_39d720025b58,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0010,other_pi,ok,,,lead_097e85d1bf17,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0011,other_pi,ok,,,lead_3b263936561a,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0012,other_pi,ok,,,lead_b0e508b2df51,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0013,other_pi,ok,,,lead_5086a057f226,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0014,other_pi,ok,,,lead_daac99d6c91d,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0015,other_pi,ok,,,lead_75d10d0b702a,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0016,other_pi,ok,,,lead_7907ccda10da,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0017,other_pi,ok,,,lead_e610ebbe41f7,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0018,other_pi,ok,,,lead_c4b83e796f92,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0019,other_pi,ok,,,lead_ff646ecaaf7a,5,5,5,5,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0020,other_pi,ok,,,lead_eace5b293596,5,5,5,5,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0021,auto_accident,ok,,,lead_f05b4a1b0c4c,7,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0022,auto_accident,ok,,,lead_edb311ae745d,7,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0023,auto_accident,ok,,,lead_5d1786a181bc,7,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0024,auto_accident,ok,,,lead_86fbcb133366,7,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0025,other_pi,ok,,,lead_30f919a6527c,5,5,5,5,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0026,other_pi,ok,,,lead_0065633b3d2e,5,5,5,5,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0027,other_pi,ok,,,lead_4b5d6e3d65b3,5,5,5,5,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0028,slip_and_fall,ok,,,lead_7a8686a965e2,8,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0029,slip_and_fall,ok,,,lead_726f563b9dd7,8,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0030,slip_and_fall,ok,,,lead_a4d31fe95c78,8,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0031,auto_accident,ok,,,lead_26da83c22bd2,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0032,auto_accident,ok,,,lead_b710c46c836c,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0033,auto_accident,ok,,,lead_403d1be9d9df,7,5,10,10,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0034,other_pi,ok,,,lead_5c4369680c4b,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0035,auto_accident,ok,,,lead_2b39d75821fe,7,5,8,8,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0036,auto_accident,ok,,,lead_6bf7fdc939fa,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0037,auto_accident,ok,,,lead_0bcfb45779f5,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0038,auto_accident,ok,,,lead_7c2be7257f15,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0039,auto_accident,ok,,,lead_02b6a4711564,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0040,auto_accident,ok,,,lead_70f5e9e81e4e,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0041,auto_accident,ok,,,lead_b9a5973581e0,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0042,other_pi,ok,,,lead_786825ce92b7,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0043,auto_accident,ok,,,lead_e08ac75a24c9,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0044,auto_accident,ok,,,lead_e48c12c6da07,7,5,8,8,68,borderline,0,Follow up for missing info,standard,borderline,standard,6
+PI-0045,other_pi,ok,,,lead_cd6487b4fbd8,5,5,5,5,68,borderline,0,Follow up for missing info,standard,borderline,standard,6
+PI-0046,auto_accident,ok,,,lead_7cea61202aef,7,5,5,5,95,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0047,auto_accident,ok,,,lead_2d3f372f09d8,7,5,5,5,95,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0048,auto_accident,ok,,,lead_d3c01ead518b,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0049,auto_accident,ok,,,lead_2813610b919d,7,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0050,auto_accident,ok,,,lead_a77a3436d893,7,5,5,5,68,borderline,0,Follow up for missing info,standard,borderline,standard,6
+PI-0051,other_pi,ok,,,lead_e4dad574b686,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0052,other_pi,ok,,,lead_6bcfb6cce988,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0053,other_pi,ok,,,lead_70bf0900f5c0,5,5,8,8,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0054,other_pi,ok,,,lead_3a8f0912f1bc,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0055,other_pi,ok,,,lead_601a41a7284b,5,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0056,other_pi,ok,,,lead_db7ccb94e71f,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0057,auto_accident,ok,,,lead_5abdc7cd30be,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0058,auto_accident,ok,,,lead_d8d5649c2c23,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0059,other_pi,ok,,,lead_4df15120ee62,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0060,auto_accident,ok,,,lead_41b684f6967a,7,5,10,10,68,borderline,0,Follow up for missing info,standard,borderline,standard,6
+PI-0061,other_pi,ok,,,lead_6ec264c7d3ae,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0062,auto_accident,ok,,,lead_bc34f81369cc,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0063,other_pi,ok,,,lead_232345f1b835,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0064,other_pi,ok,,,lead_b9eb824e43b8,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0065,other_pi,ok,,,lead_36d59b4c1078,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0066,other_pi,ok,,,lead_5af1de91cecb,5,5,10,10,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0067,other_pi,ok,,,lead_0bc5cd9a2e34,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0068,other_pi,ok,,,lead_6e3a044d97c1,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0069,other_pi,ok,,,lead_4a0116f74694,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0070,other_pi,ok,,,lead_80f1e47da9fe,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0071,slip_and_fall,ok,,,lead_cdbc3ca7a009,8,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0072,other_pi,ok,,,lead_b94129403f04,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0073,auto_accident,ok,,,lead_31d28f148e23,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0074,other_pi,ok,,,lead_d6b9b99cbcca,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0075,slip_and_fall,ok,,,lead_2ef2b64c5ed4,8,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0076,slip_and_fall,ok,,,lead_b87847fa742c,8,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0077,slip_and_fall,ok,,,lead_0707a5afd107,8,5,8,8,95,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0078,slip_and_fall,ok,,,lead_f822b55a608c,8,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0079,slip_and_fall,ok,,,lead_f90997afa404,8,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0080,auto_accident,ok,,,lead_4904ae6ae5cb,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0081,auto_accident,ok,,,lead_df2a9f3dc7b8,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0082,other_pi,ok,,,lead_fc639d63c45d,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0083,other_pi,ok,,,lead_862c9c97ad46,5,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0084,auto_accident,ok,,,lead_082324b928fe,7,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,24h,qualified,immediate,6
+PI-0085,auto_accident,ok,,,lead_9604a3163870,7,5,8,8,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0086,auto_accident,ok,,,lead_37762aa4674f,7,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0087,other_pi,ok,,,lead_55e742fb2c65,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0088,other_pi,ok,,,lead_f9b03e90aeb0,5,5,5,5,95,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0089,other_pi,ok,,,lead_5456ee13eaa3,5,5,5,5,53,borderline,0,Follow up for missing info,standard,borderline,standard,4
+PI-0090,other_pi,ok,,,lead_27799c1cece6,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0091,other_pi,ok,,,lead_caa051178bf9,5,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0092,other_pi,ok,,,lead_c3299f3a0117,5,5,8,8,95,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0093,other_pi,ok,,,lead_68c54fd0bc56,5,5,10,10,95,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0094,other_pi,ok,,,lead_38df90b0d52a,5,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0095,other_pi,ok,,,lead_2460ffcddbe8,5,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0096,other_pi,ok,,,lead_bc81d8bf6326,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0097,auto_accident,ok,,,lead_8c754cf93c40,7,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0098,other_pi,ok,,,lead_9345d6133658,5,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0099,other_pi,ok,,,lead_483b0308bc6d,5,5,10,10,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0100,auto_accident,ok,,,lead_ec8508f7cadf,7,5,8,8,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6

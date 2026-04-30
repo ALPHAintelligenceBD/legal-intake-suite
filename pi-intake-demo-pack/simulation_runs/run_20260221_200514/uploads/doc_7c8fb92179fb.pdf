@@ -1,0 +1,18 @@
+# insurance_claim_notice_style
+- Scenario ID: `PI-0054`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:248`
+- Source Excerpt: "Client fell out of a tree becoming paralyzed from the waist down. We were able to obtain payment of all..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-20855
+  - police_report_number: PR-20855
+- Outcome Snapshot: $1,000,000 settlement

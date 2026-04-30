@@ -1,0 +1,18 @@
+# photo_evidence_log_style
+- Scenario ID: `PI-0085`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:416`
+- Source Excerpt: "Client’s leg was pinned against a pole during an auto accident. While the auto insurance only carried a total of $30,000 of insurance, we were able to collect an additional $275,000 from the building owner by asserting faulty design in allowing the pole to..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-21441
+  - police_report_number: PR-21441
+- Outcome Snapshot: $30,000 reported_result

@@ -1,0 +1,18 @@
+# incident_report_style
+- Scenario ID: `PI-0036`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:168`
+- Source Excerpt: "Heavily disputed liability. Car accident sideswipe with minimal property damage. Neck and back injuries with an epidural and discectomy settled..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: disputed
+  - claim_number: CLM-83073
+  - police_report_number: PR-83073
+- Outcome Snapshot: $230,000 reported_result

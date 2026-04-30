@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0070`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:338`
+- Source Excerpt: "55 year old injured on the job while working as a machine technician/operator. While operating this heavy equipment, he felt..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-30726
+  - police_report_number: PR-30726
+- Outcome Snapshot: $130,000 reported_result

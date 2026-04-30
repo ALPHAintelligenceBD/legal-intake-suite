@@ -1,0 +1,18 @@
+# witness_statement_style
+- Scenario ID: `PI-0064`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:314`
+- Source Excerpt: "The firm recently settled a workers compensation case for $170,000.00 for a client who was injured when a wooden box..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-08820
+  - police_report_number: PR-08820
+- Outcome Snapshot: $170,000 reported_result

@@ -1,0 +1,4 @@
+scenario_id,case_type,status,error_stage,error_detail,lead_id,form_steps_submitted,chat_messages_sent,uploads_attempted,uploads_succeeded,score_total,score_bucket,escalation_count,recommended_next_action,expected_priority,expected_bucket,derived_priority,injected_signal_count
+PI-0001,other_pi,ok,,,lead_86e1a7f2fa3f,5,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4
+PI-0002,other_pi,ok,,,lead_c73aeef83dfb,5,5,5,5,90,qualified,1,Schedule consult: https://example.com/schedule,immediate,qualified,immediate,6
+PI-0003,auto_accident,ok,,,lead_343fad350c8f,7,5,0,0,15,reject,0,Not a fit — decline politely,low,reject,low,4

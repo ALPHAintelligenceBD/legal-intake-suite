@@ -1,0 +1,18 @@
+# medical_visit_summary_style
+- Scenario ID: `PI-0020`
+- Source: https://www.herreralaw.com/case-results/
+- Source Locator: `text_index:68`
+- Source Excerpt: "Contact the Herrera Law Firm Today To See How We Can Help You"
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: other_pi
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-09740
+  - police_report_number: PR-09740
+- Outcome Snapshot: $300,000 policy_limit_settlement

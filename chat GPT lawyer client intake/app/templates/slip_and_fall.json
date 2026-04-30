@@ -1,0 +1,168 @@
+{
+    "id": "slip_and_fall",
+    "name": "Slip & Fall",
+    "practice_area": "personal_injury",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of case is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "auto_accident", "label": "Auto Accident"},
+                        {"value": "slip_and_fall", "label": "Slip & Fall"},
+                        {"value": "other_pi", "label": "Other Personal Injury"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "auto_accident": "__template:auto_accident:step_2a",
+                    "slip_and_fall": "step_2b",
+                    "other_pi": "__template:other_pi:step_2c"
+                }
+            }
+        },
+        {
+            "id": "step_2b",
+            "title": "Where did this happen?",
+            "fields": [
+                {
+                    "key": "location_type",
+                    "type": "single_select",
+                    "label": "Location Type",
+                    "required": true,
+                    "options": [
+                        {"value": "store", "label": "Store / Retail"},
+                        {"value": "restaurant", "label": "Restaurant"},
+                        {"value": "office", "label": "Office Building"},
+                        {"value": "sidewalk", "label": "Sidewalk / Public Area"},
+                        {"value": "apartment", "label": "Apartment / Residential"},
+                        {"value": "other", "label": "Other"}
+                    ]
+                }
+            ],
+            "next": "step_3b"
+        },
+        {
+            "id": "step_3b",
+            "title": "What was the name of the business or property?",
+            "fields": [
+                {
+                    "key": "business_name",
+                    "type": "text",
+                    "label": "Business / Property Name",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "business_name_unsure"
+                }
+            ],
+            "next": "step_4b"
+        },
+        {
+            "id": "step_4b",
+            "title": "When did this happen?",
+            "fields": [
+                {
+                    "key": "incident_date",
+                    "type": "date",
+                    "label": "Incident Date",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "incident_date_unsure"
+                }
+            ],
+            "next": "step_5b"
+        },
+        {
+            "id": "step_5b",
+            "title": "Where did this happen? (State and City)",
+            "fields": [
+                {
+                    "key": "incident_state",
+                    "type": "us_state_select",
+                    "label": "State",
+                    "required": true
+                },
+                {
+                    "key": "incident_city",
+                    "type": "text",
+                    "label": "City",
+                    "required": false
+                }
+            ],
+            "next": "step_6b"
+        },
+        {
+            "id": "step_6b",
+            "title": "Were you injured?",
+            "fields": [
+                {
+                    "key": "injury_status",
+                    "type": "single_select",
+                    "label": "Injury Status",
+                    "required": true,
+                    "options": [
+                        {"value": "yes", "label": "Yes"},
+                        {"value": "no", "label": "No"},
+                        {"value": "not_sure", "label": "Not sure yet"}
+                    ]
+                }
+            ],
+            "next": "step_7b"
+        },
+        {
+            "id": "step_7b",
+            "title": "Did you report it to the property or business?",
+            "fields": [
+                {
+                    "key": "reported_to_property",
+                    "type": "single_select",
+                    "label": "Reported to Property",
+                    "required": true,
+                    "options": [
+                        {"value": "yes_incident_report", "label": "Yes - filed incident report"},
+                        {"value": "yes_verbal", "label": "Yes - told someone verbally"},
+                        {"value": "no", "label": "No"},
+                        {"value": "not_sure", "label": "Not sure"}
+                    ]
+                }
+            ],
+            "next": "step_8b"
+        },
+        {
+            "id": "step_8b",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "location_type", "incident_state",
+        "injury_status", "contact_email"
+    ],
+    "scoring_hints": {
+        "clear_liability_values": [],
+        "high_value_indicators": []
+    }
+}

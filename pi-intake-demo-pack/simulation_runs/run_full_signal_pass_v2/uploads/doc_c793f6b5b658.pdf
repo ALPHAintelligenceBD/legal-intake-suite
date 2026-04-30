@@ -1,0 +1,18 @@
+# insurance_claim_notice_style
+- Scenario ID: `PI-0032`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:156`
+- Source Excerpt: "41-year-old male was stopped in a parking lot was struck from behind by a pharmaceutical representative. As a result of..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: no_treatment_yet
+  - liability_indicator: unknown
+  - claim_number: CLM-47636
+  - police_report_number: PR-47636
+- Outcome Snapshot: $4,100,000 reported_result

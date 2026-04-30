@@ -1,0 +1,35 @@
+# BHR Receipt Agent - Requirements
+# =================================
+# Python 3.10+ required
+
+# FastAPI and Server
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+email-validator>=2.0.0  # Required for Pydantic EmailStr
+
+# HTTP Client (for Ollama LLM calls)
+httpx>=0.24.0
+
+# Database
+# SQLite is built into Python - no extra package needed
+
+# ChromaDB for semantic search
+chromadb>=0.4.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+
+# Optional: Email sending (uncomment when needed)
+# CONNECTOR: Uncomment these when implementing email automation
+# aiosmtplib>=2.0.0  # For async email sending
+
+# Optional: SMS integration (uncomment when needed)
+# CONNECTOR: Uncomment when implementing SMS
+# twilio>=8.0.0  # For Twilio SMS
+
+# Development tools (optional)
+# black>=23.0.0
+# flake8>=6.0.0
+# mypy>=1.0.0

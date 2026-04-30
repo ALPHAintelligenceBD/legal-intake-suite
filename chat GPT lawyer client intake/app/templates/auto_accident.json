@@ -1,0 +1,168 @@
+{
+    "id": "auto_accident",
+    "name": "Auto Accident",
+    "practice_area": "personal_injury",
+    "version": 1,
+    "steps": [
+        {
+            "id": "step_1",
+            "title": "What type of case is this?",
+            "shared": true,
+            "fields": [
+                {
+                    "key": "case_type",
+                    "type": "single_select",
+                    "label": "Case Type",
+                    "required": true,
+                    "options": [
+                        {"value": "auto_accident", "label": "Auto Accident"},
+                        {"value": "slip_and_fall", "label": "Slip & Fall"},
+                        {"value": "other_pi", "label": "Other Personal Injury"}
+                    ]
+                }
+            ],
+            "routing": {
+                "field": "case_type",
+                "routes": {
+                    "auto_accident": "step_2a",
+                    "slip_and_fall": "__template:slip_and_fall:step_2b",
+                    "other_pi": "__template:other_pi:step_2c"
+                }
+            }
+        },
+        {
+            "id": "step_2a",
+            "title": "What kind of accident?",
+            "fields": [
+                {
+                    "key": "accident_type",
+                    "type": "single_select",
+                    "label": "Accident Type",
+                    "required": true,
+                    "options": [
+                        {"value": "rear_end", "label": "Rear-end collision"},
+                        {"value": "intersection", "label": "Intersection / T-bone"},
+                        {"value": "highway", "label": "Highway / Multi-vehicle"},
+                        {"value": "hit_and_run", "label": "Hit and run"},
+                        {"value": "pedestrian", "label": "Pedestrian hit by vehicle"},
+                        {"value": "rideshare", "label": "Rideshare (Uber/Lyft)"},
+                        {"value": "other", "label": "Other"}
+                    ]
+                }
+            ],
+            "next": "step_3a"
+        },
+        {
+            "id": "step_3a",
+            "title": "When did the accident happen?",
+            "fields": [
+                {
+                    "key": "incident_date",
+                    "type": "date",
+                    "label": "Accident Date",
+                    "required": false,
+                    "allow_unsure": true,
+                    "unsure_key": "incident_date_unsure"
+                }
+            ],
+            "next": "step_4a"
+        },
+        {
+            "id": "step_4a",
+            "title": "Where did the accident happen?",
+            "fields": [
+                {
+                    "key": "incident_state",
+                    "type": "us_state_select",
+                    "label": "State",
+                    "required": true
+                },
+                {
+                    "key": "incident_city",
+                    "type": "text",
+                    "label": "City",
+                    "required": false
+                }
+            ],
+            "next": "step_5a"
+        },
+        {
+            "id": "step_5a",
+            "title": "Were you injured?",
+            "fields": [
+                {
+                    "key": "injury_status",
+                    "type": "single_select",
+                    "label": "Injury Status",
+                    "required": true,
+                    "options": [
+                        {"value": "yes", "label": "Yes"},
+                        {"value": "no", "label": "No"},
+                        {"value": "not_sure", "label": "Not sure yet"}
+                    ]
+                }
+            ],
+            "next": "step_6a"
+        },
+        {
+            "id": "step_6a",
+            "title": "Do you know the other driver's insurance?",
+            "fields": [
+                {
+                    "key": "other_insurance_status",
+                    "type": "single_select",
+                    "label": "Other Driver's Insurance",
+                    "required": true,
+                    "options": [
+                        {"value": "yes_with_info", "label": "Yes, I have the details"},
+                        {"value": "yes_no_details", "label": "Yes, but I don't have details"},
+                        {"value": "no_uninsured", "label": "No / Uninsured driver"},
+                        {"value": "dont_know", "label": "I don't know"}
+                    ]
+                },
+                {
+                    "key": "other_insurer_name",
+                    "type": "text",
+                    "label": "Insurance Company Name",
+                    "required": false,
+                    "show_if": {"field": "other_insurance_status", "op": "eq", "value": "yes_with_info"}
+                },
+                {
+                    "key": "other_claim_number",
+                    "type": "text",
+                    "label": "Claim Number",
+                    "required": false,
+                    "show_if": {"field": "other_insurance_status", "op": "eq", "value": "yes_with_info"}
+                }
+            ],
+            "next": "step_7a"
+        },
+        {
+            "id": "step_7a",
+            "title": "How can we reach you?",
+            "fields": [
+                {
+                    "key": "contact_email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "required": true
+                },
+                {
+                    "key": "contact_phone",
+                    "type": "phone",
+                    "label": "Phone Number (optional)",
+                    "required": false
+                }
+            ],
+            "next": "__phase:chat"
+        }
+    ],
+    "essential_fields": [
+        "case_type", "accident_type", "incident_state",
+        "injury_status", "contact_email"
+    ],
+    "scoring_hints": {
+        "clear_liability_values": ["rear_end"],
+        "high_value_indicators": ["rideshare", "highway"]
+    }
+}

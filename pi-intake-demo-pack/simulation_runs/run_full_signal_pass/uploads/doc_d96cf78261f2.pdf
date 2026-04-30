@@ -1,0 +1,18 @@
+# medical_visit_summary_style
+- Scenario ID: `PI-0057`
+- Source: https://www.rosenbergandrosenberg.com/case-results/
+- Source Locator: `text_index:260`
+- Source Excerpt: "56 year old worker injured when an aircraft part fell on him. After receiving medical care and lost wages for..."
+- Template Sources:
+  - incident_report: https://eforms.com/incident-report/
+  - demand_letter: https://eforms.com/demand-letter/personal-injury/
+  - nhtsa_mmucc: https://www.nhtsa.gov/document/model-minimum-uniform-crash-criteria-mmucc-6th-edition
+  - cms_837: https://www.cms.gov/medicare/coding-billing/electronic-billing/837-transactions
+  - medicare_eob: https://www.medicare.gov/basics/costs/medicare-summary-notice
+- Markers:
+  - case_type: auto_accident
+  - treatment_type: er_only
+  - liability_indicator: unknown
+  - claim_number: CLM-17217
+  - police_report_number: PR-17217
+- Outcome Snapshot: $600,000 settlement
